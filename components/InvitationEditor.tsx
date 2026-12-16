@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { saveInvitation, setStatus, setPaid } from "@/app/dashboard/actions";
 import { TEMPLATES } from "@/lib/invitation";
 import { TemplateRenderer } from "@/components/invite/TemplateRenderer";
@@ -268,8 +268,15 @@ function EditForm({
   set: <K extends keyof InvitationData>(k: K, v: InvitationData[K]) => void;
   setData: React.Dispatch<React.SetStateAction<InvitationData>>;
 }) {
-  return (
-    <div className="space-y-6">
+  const [section, setSection] = useState("template");
+
+  const sections: { id: string; label: string; icon: string; content: React.ReactNode }[] = [
+    {
+      id: "template",
+      label: "Template",
+      icon: "🎨",
+      content: (
+    <>
       <Group title="Template">
         <div className="grid gap-3 sm:grid-cols-2">
           {TEMPLATES.map((tpl) => {
@@ -303,7 +310,15 @@ function EditForm({
           <strong>Preview</strong> tab to see the result.
         </p>
       </Group>
-
+    </>
+      ),
+    },
+    {
+      id: "cover",
+      label: "Opening cover",
+      icon: "🚪",
+      content: (
+    <>
       <Group title="Opening cover">
         <Field label="'Tap to open' text">
           <Input
@@ -323,7 +338,15 @@ function EditForm({
           onChange={(v) => set("coverImage", v)}
         />
       </Group>
-
+    </>
+      ),
+    },
+    {
+      id: "couple",
+      label: "Couple & front page",
+      icon: "💍",
+      content: (
+    <>
       <Group title="Headline">
         <Field label="Heading">
           <Input value={data.heading} onChange={(v) => set("heading", v)} />
@@ -407,7 +430,15 @@ function EditForm({
           />
         </Field>
       </Group>
-
+    </>
+      ),
+    },
+    {
+      id: "media",
+      label: "Welcome & media",
+      icon: "🖼️",
+      content: (
+    <>
       <Group title="Welcome message">
         <Textarea
           value={data.welcomeMessage}
@@ -527,7 +558,15 @@ function EditForm({
           onChange={(urls) => set("slideshow", urls)}
         />
       </Group>
-
+    </>
+      ),
+    },
+    {
+      id: "venue",
+      label: "Venue & attire",
+      icon: "📍",
+      content: (
+    <>
       <Group title="Venue">
         <Field label="Name">
           <Input
@@ -563,7 +602,15 @@ function EditForm({
           />
         </Field>
       </Group>
-
+    </>
+      ),
+    },
+    {
+      id: "program",
+      label: "Program & logistics",
+      icon: "🗓️",
+      content: (
+    <>
       <TimelineEditor
         events={data.mainEvents}
         onChange={(evs) => set("mainEvents", evs)}
@@ -593,7 +640,15 @@ function EditForm({
           <Textarea value={data.gifts} onChange={(v) => set("gifts", v)} />
         </Field>
       </Group>
-
+    </>
+      ),
+    },
+    {
+      id: "closing",
+      label: "RSVP & footer",
+      icon: "✉️",
+      content: (
+    <>
       <Group title="RSVP section">
         <Field label="RSVP heading">
           <Input
@@ -736,6 +791,78 @@ function EditForm({
           ))}
         </div>
       </Group>
+    </>
+      ),
+    },
+  ];
+
+  const current = sections.find((s) => s.id === section) ?? sections[0];
+
+  return (
+    <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
+      {/* Mobile: section dropdown */}
+      <div className="lg:hidden">
+        <label className="mb-1 block text-xs font-medium text-foreground/50">
+          Section
+        </label>
+        <select
+          value={section}
+          onChange={(e) => setSection(e.target.value)}
+          className="w-full rounded-lg border border-gold-soft bg-white px-3 py-2.5 text-sm font-medium text-emerald outline-none focus:border-gold"
+        >
+          {sections.map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.icon}  {s.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* Desktop: sidebar nav */}
+      <nav className="hidden w-56 shrink-0 lg:block">
+        <div className="sticky top-4 space-y-1 rounded-2xl border border-gold-soft bg-white p-2">
+          {sections.map((s, i) => {
+            const activeSec = s.id === section;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setSection(s.id)}
+                className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition ${
+                  activeSec
+                    ? "bg-emerald text-white shadow-sm"
+                    : "text-emerald hover:bg-background"
+                }`}
+              >
+                <span
+                  className={`flex h-6 w-6 items-center justify-center rounded-lg text-sm ${
+                    activeSec ? "bg-white/20" : "bg-background"
+                  }`}
+                >
+                  {s.icon}
+                </span>
+                <span className="flex-1">{s.label}</span>
+                <span
+                  className={`text-xs ${activeSec ? "text-white/70" : "text-foreground/30"}`}
+                >
+                  {i + 1}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+
+      {/* Active section content */}
+      <div className="min-w-0 flex-1 space-y-6">
+        <div className="flex items-center gap-2 lg:hidden">
+          <span className="text-lg">{current.icon}</span>
+          <h2 className="font-display text-xl font-semibold text-emerald">
+            {current.label}
+          </h2>
+        </div>
+        {current.content}
+      </div>
     </div>
   );
 }
@@ -797,51 +924,90 @@ function TextStyleControls({
   const v = value ?? {};
   const set = (patch: Partial<TextStyle>) => onChange({ ...v, ...patch });
   const touched = !!(v.size || v.bold || v.font || v.color);
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  // Close the popover on an outside click.
+  useEffect(() => {
+    if (!open) return;
+    function onDoc(e: MouseEvent) {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    }
+    document.addEventListener("mousedown", onDoc);
+    return () => document.removeEventListener("mousedown", onDoc);
+  }, [open]);
+
   const btn =
     "flex h-7 min-w-7 items-center justify-center rounded border border-gold-soft px-1.5 text-xs font-medium text-emerald hover:bg-background";
+
   return (
-    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-      <span className="text-xs text-foreground/50">Style:</span>
-      <button type="button" onClick={() => set({ size: (v.size ?? 0) - 1 })} className={btn} aria-label="Smaller">
-        A−
-      </button>
-      <span className="w-6 text-center text-xs text-foreground/60">
-        {(v.size ?? 0) > 0 ? `+${v.size}` : v.size ?? 0}
-      </span>
-      <button type="button" onClick={() => set({ size: (v.size ?? 0) + 1 })} className={btn} aria-label="Bigger">
-        A+
-      </button>
+    <div ref={ref} className="relative mt-1.5">
+      {/* Compact trigger — full controls stay tucked away until needed. */}
       <button
         type="button"
-        onClick={() => set({ bold: !v.bold })}
-        className={`${btn} ${v.bold ? "bg-gold/15 ring-1 ring-gold/40" : ""}`}
-        aria-label="Bold"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs font-medium transition ${
+          touched
+            ? "border-gold bg-gold/10 text-emerald"
+            : "border-gold-soft text-foreground/55 hover:bg-background"
+        }`}
       >
-        <strong>B</strong>
+        <span className="font-display text-sm leading-none">Aa</span>
+        <span>Style</span>
+        {touched && (
+          <span
+            className="h-2.5 w-2.5 rounded-full ring-1 ring-black/10"
+            style={{ background: v.color || "#a9833f" }}
+          />
+        )}
+        <span className="text-[9px] text-foreground/40">{open ? "▲" : "▼"}</span>
       </button>
-      <select
-        value={v.font ?? "default"}
-        onChange={(e) => set({ font: e.target.value })}
-        className="h-7 rounded border border-gold-soft bg-white px-1.5 text-xs text-emerald"
-        aria-label="Font"
-      >
-        {FONT_OPTIONS.map((f) => (
-          <option key={f.value} value={f.value}>
-            {f.label}
-          </option>
-        ))}
-      </select>
-      <input
-        type="color"
-        value={v.color || "#2d3a23"}
-        onChange={(e) => set({ color: e.target.value })}
-        className="h-7 w-8 cursor-pointer rounded border border-gold-soft bg-white"
-        aria-label="Text colour"
-      />
-      {touched && (
-        <button type="button" onClick={() => onChange({})} className="text-xs font-medium text-gold hover:underline">
-          reset
-        </button>
+
+      {open && (
+        <div className="absolute left-0 top-full z-30 mt-1 flex flex-wrap items-center gap-1.5 rounded-lg border border-gold-soft bg-white p-2 shadow-xl">
+          <button type="button" onClick={() => set({ size: (v.size ?? 0) - 1 })} className={btn} aria-label="Smaller">
+            A−
+          </button>
+          <span className="w-7 text-center text-xs text-foreground/60">
+            {(v.size ?? 0) > 0 ? `+${v.size}` : v.size ?? 0}
+          </span>
+          <button type="button" onClick={() => set({ size: (v.size ?? 0) + 1 })} className={btn} aria-label="Bigger">
+            A+
+          </button>
+          <button
+            type="button"
+            onClick={() => set({ bold: !v.bold })}
+            className={`${btn} ${v.bold ? "bg-gold/15 ring-1 ring-gold/40" : ""}`}
+            aria-label="Bold"
+          >
+            <strong>B</strong>
+          </button>
+          <select
+            value={v.font ?? "default"}
+            onChange={(e) => set({ font: e.target.value })}
+            className="h-7 rounded border border-gold-soft bg-white px-1.5 text-xs text-emerald"
+            aria-label="Font"
+          >
+            {FONT_OPTIONS.map((f) => (
+              <option key={f.value} value={f.value}>
+                {f.label}
+              </option>
+            ))}
+          </select>
+          <input
+            type="color"
+            value={v.color || "#2d3a23"}
+            onChange={(e) => set({ color: e.target.value })}
+            className="h-7 w-8 cursor-pointer rounded border border-gold-soft bg-white"
+            aria-label="Text colour"
+          />
+          {touched && (
+            <button type="button" onClick={() => onChange({})} className="px-1 text-xs font-medium text-gold hover:underline">
+              reset
+            </button>
+          )}
+        </div>
       )}
     </div>
   );
