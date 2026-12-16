@@ -73,6 +73,9 @@ export interface InvitationData {
   closingMessage?: string;
   footerNote?: string;
   hideBranding?: boolean;
+  /** Footer credit line ("Created by …") and the Instagram link it points to. */
+  creditText?: string;
+  creditInstagram?: string;
   /** Footer heading block (fall back to defaults): a small eyebrow label, the
    *  big heading, and an optional second line under the closing message. */
   footerEyebrow?: string;
@@ -103,6 +106,9 @@ export interface InvitationData {
     body?: string;
     footer?: string;
   };
+  /** Page/theme background colour (overrides the template's default cream).
+   *  Ignored when a body background image is set. */
+  themeBg?: string;
   /** Per-field text styling (size/bold/font/color), keyed by field id such as
    *  "groom.name", "bride.name", "heading", "welcomeMessage". */
   fieldStyles?: Record<

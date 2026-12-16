@@ -46,6 +46,7 @@ const T = {
     seeYou: "See you at the wedding",
     celebrate: "We can't wait to celebrate with you!",
     createYours: "Create your own Invitation on Gathbandhan",
+    createdBy: "Created by Gathbandhan",
     toggle: "العربية",
   },
   ar: {
@@ -77,6 +78,7 @@ const T = {
     seeYou: "نراكم في حفل الزفاف",
     celebrate: "لا يسعنا الانتظار للاحتفال معكم!",
     createYours: "أنشئ دعوتك على Gathbandhan",
+    createdBy: "صُنع بواسطة Gathbandhan",
     toggle: "English",
   },
 };
@@ -158,11 +160,15 @@ export function RoyalHeritageTemplate({
   }
 
   const bg = data.backgrounds ?? {};
+  // Editable page background colour (ignored when a body image is set); falls
+  // back to the template's cream default.
+  const themeBg = !bg.body ? data.themeBg : undefined;
 
   return (
     <div
       dir={lang === "ar" ? "rtl" : "ltr"}
-      className={`relative min-h-screen text-forest ${bg.body ? "bg-transparent" : "bg-cream"}`}
+      className={`relative min-h-screen text-forest ${bg.body ? "bg-transparent" : themeBg ? "" : "bg-cream"}`}
+      style={themeBg ? { backgroundColor: themeBg } : undefined}
     >
       <PageBgLayer url={bg.body} scrim="rgba(241,234,217,0.55)" />
 
@@ -588,13 +594,20 @@ export function RoyalHeritageTemplate({
 
             {!data.hideBranding && (
               <div className="relative z-10">
-                <a
-                  href="/"
-                  className="inline-block text-xs uppercase tracking-[0.25em] text-cream/70 hover:text-cream"
-                >
-                  {t.createYours}
-                </a>
-                <BrandingTicker />
+                {data.creditInstagram ? (
+                  <a
+                    href={data.creditInstagram}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-block text-sm uppercase tracking-[0.3em] text-heritage-gold underline decoration-heritage-gold/50 underline-offset-[6px] transition hover:text-cream hover:decoration-cream/60"
+                  >
+                    {data.creditText || t.createdBy}
+                  </a>
+                ) : (
+                  <span className="inline-block text-sm uppercase tracking-[0.3em] text-heritage-gold">
+                    {data.creditText || t.createdBy}
+                  </span>
+                )}
               </div>
             )}
           </footer>
@@ -732,21 +745,6 @@ function Curtain({ side, opening }: { side: "left" | "right"; opening: boolean }
       >
         <span className="h-4 w-4 rounded-full bg-cream-deep shadow" />
         <span className="h-16 w-6 rounded-b-full bg-gradient-to-b from-cream-deep to-heritage-gold/40" />
-      </div>
-    </div>
-  );
-}
-
-function BrandingTicker() {
-  const items = Array.from({ length: 16 }, (_, i) => i);
-  return (
-    <div className="mt-10 overflow-hidden">
-      <div className="animate-ticker flex w-max gap-10 opacity-40">
-        {items.concat(items).map((n, i) => (
-          <span key={i} className="font-script text-2xl text-cream">
-            Gathbandhan
-          </span>
-        ))}
       </div>
     </div>
   );

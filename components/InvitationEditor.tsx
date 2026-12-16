@@ -462,6 +462,34 @@ function EditForm({
           Upload your own (or royalty-free / licensed) images to sit behind the
           content, with an automatic readability overlay.
         </p>
+        <div className="flex items-center gap-3">
+          <label className="text-sm font-medium text-emerald">
+            Page background colour
+          </label>
+          <input
+            type="color"
+            value={data.themeBg || "#F1EAD9"}
+            onChange={(v) => set("themeBg", v.target.value)}
+            className="h-9 w-12 cursor-pointer rounded border border-gold-soft bg-white"
+            aria-label="Page background colour"
+          />
+          <span className="text-xs text-foreground/50">
+            {data.themeBg || "template default (cream)"}
+          </span>
+          {data.themeBg && (
+            <button
+              type="button"
+              onClick={() => set("themeBg", "")}
+              className="text-xs font-medium text-gold hover:underline"
+            >
+              Reset
+            </button>
+          )}
+        </div>
+        <p className="-mt-1 text-xs text-foreground/50">
+          Sets the colour behind the whole invite. Ignored if you upload a body
+          background image below.
+        </p>
         <UploadField
           kind="image"
           label="Hero background"
@@ -659,6 +687,20 @@ function EditForm({
           />
           Hide the date line (07 • 02 • 2027)
         </label>
+        <Field label="Credit line (shown at the very bottom)">
+          <Input
+            value={data.creditText ?? ""}
+            onChange={(v) => set("creditText", v)}
+            placeholder="Created by Gathbandhan"
+          />
+        </Field>
+        <Field label="Instagram link (makes the credit line tappable)">
+          <Input
+            value={data.creditInstagram ?? ""}
+            onChange={(v) => set("creditInstagram", v)}
+            placeholder="https://instagram.com/yourhandle"
+          />
+        </Field>
         <label className="flex items-center gap-2 text-sm font-medium text-emerald">
           <input
             type="checkbox"
@@ -666,7 +708,7 @@ function EditForm({
             onChange={(e) => set("hideBranding", e.target.checked)}
             className="h-4 w-4 accent-gold"
           />
-          Hide &ldquo;Gathbandhan&rdquo; branding in the footer
+          Hide the credit line entirely
         </label>
       </Group>
 
