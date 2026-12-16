@@ -64,8 +64,15 @@ export function TemplateRenderer({
   );
   return (
     <PreviewContext.Provider value={preview}>
-      {staged}
-      {preview && <PreviewWatermark />}
+      {/* Phone-width column: on desktop the invite sits centered with the page
+          background on either side (the doorsofjoy look); on mobile it's full
+          width. Fixed overlays (cover/curtains) are constrained to match. */}
+      <div className="flex min-h-screen w-full justify-center bg-cream-deep">
+        <div className="invite-column relative w-full max-w-[30rem] shadow-2xl">
+          {staged}
+          {preview && <PreviewWatermark />}
+        </div>
+      </div>
     </PreviewContext.Provider>
   );
 }

@@ -186,7 +186,7 @@ export function RoyalHeritageTemplate({
         <button
           onClick={toggleMusic}
           aria-label={musicPlaying ? "Mute music" : "Play music"}
-          className="fixed bottom-5 right-5 z-[65] flex h-12 w-12 items-center justify-center rounded-full border border-heritage-gold/70 bg-cream/90 text-forest shadow-lg transition hover:bg-cream"
+          className="fixed bottom-5 right-[max(1.25rem,calc(50vw-15rem+1.25rem))] z-[65] flex h-12 w-12 items-center justify-center rounded-full border border-heritage-gold/70 bg-cream/90 text-forest shadow-lg transition hover:bg-cream"
         >
           {musicPlaying ? "🔊" : "🔈"}
         </button>
@@ -198,7 +198,7 @@ export function RoyalHeritageTemplate({
       {stage === "cover" && data.template === "punjabi-traditional" && (
         <button
           onClick={open}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-cover bg-center"
+          className="fixed inset-y-0 left-1/2 z-[60] flex w-full max-w-[30rem] -translate-x-1/2 items-center justify-center bg-cover bg-center"
           style={{
             backgroundImage: `url(${data.coverImage || TRADITIONAL_DOOR})`,
           }}
@@ -221,7 +221,7 @@ export function RoyalHeritageTemplate({
       {stage === "cover" && data.template !== "punjabi-traditional" && (
         <button
           onClick={open}
-          className={`fixed inset-0 z-[60] flex items-center justify-center ${
+          className={`fixed inset-y-0 left-1/2 z-[60] flex w-full max-w-[30rem] -translate-x-1/2 items-center justify-center ${
             data.coverImage ? "bg-cover bg-center" : "leaf-wash"
           }`}
           style={
@@ -254,7 +254,7 @@ export function RoyalHeritageTemplate({
 
       {/* ---------- Curtain reveal (skipped in video-opening mode) ---------- */}
       {!videoOpening && stage !== "open" && (
-        <div className="pointer-events-none fixed inset-0 z-[55] flex">
+        <div className="pointer-events-none fixed inset-y-0 left-1/2 z-[55] flex w-full max-w-[30rem] -translate-x-1/2">
           <Curtain side="left" opening={stage === "opening"} />
           <Curtain side="right" opening={stage === "opening"} />
         </div>
