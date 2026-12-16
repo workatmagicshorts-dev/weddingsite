@@ -1,0 +1,1162 @@
+"use client";
+
+import { useState, useTransition } from "react";
+import { saveInvitation, setStatus, setPaid } from "@/app/dashboard/actions";
+import { TEMPLATES } from "@/lib/invitation";
+import { TemplateRenderer } from "@/components/invite/TemplateRenderer";
+import { UploadField } from "@/components/UploadField";
+import { MultiImageField } from "@/components/MultiImageField";
+import { FONT_OPTIONS, type TextStyle } from "@/components/invite/StyledText";
+import type {
+  InvitationData,
+  InvitationStatus,
+  PreEvent,
+  Rsvp,
+  TimelineEvent,
+} from "@/lib/types";
+
+type Tab = "edit" | "preview" | "inbox";
+
+export function InvitationEditor({
+  id,
+  slug,
+  initialTitle,
+  initialStatus,
+  initialPaid,
+  initialData,
+  initialCustomerEmail,
+  rsvps,
+}: {
+  id: string;
+  slug: string;
+  initialTitle: string;
+  initialStatus: InvitationStatus;
+  initialPaid: boolean;
+  initialData: InvitationData;
+  initialCustomerEmail: string;
+  rsvps: Rsvp[];
+}) {
+  const [title, setTitle] = useState(initialTitle);
+  const [data, setData] = useState<InvitationData>(initialData);
+  const [customerEmail, setCustomerEmail] = useState(initialCustomerEmail);
+  const [status, setLocalStatus] = useState<InvitationStatus>(initialStatus);
+  const [paid, setLocalPaid] = useState(initialPaid);
+  const [note, setNote] = useState("");
+  const [tab, setTab] = useState<Tab>("edit");
+  const [saved, setSaved] = useState<"idle" | "saving" | "done">("idle");
+  const [pending, startTransition] = useTransition();
+
+  function set<K extends keyof InvitationData>(key: K, value: InvitationData[K]) {
+    setData((d) => ({ ...d, [key]: value }));
+  }
+
+  function save() {
+    setSaved("saving");
+    startTransition(async () => {
+      await saveInvitation(id, { title, data, customerEmail });
+      setSaved("done");
+      setTimeout(() => setSaved("idle"), 2000);
+    });
+  }
+
+  function changeStatus(next: InvitationStatus) {
+    setNote("");
+    startTransition(async () => {
+      await saveInvitation(id, { title, data, customerEmail });
+      const res = await setStatus(id, next);
+      if (res?.error) {
+        setNote(res.error);
+        return;
+      }
+      setLocalStatus(next);
+    });
+  }
+
+  function togglePaid() {
+    const next = !paid;
+    setNote("");
+    startTransition(async () => {
+      const res = await setPaid(id, next);
+      if (res?.error) {
+        setNote(res.error);
+        return;
+      }
+      setLocalPaid(next);
+    });
+  }
+
+  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const publicUrl = `${origin}/invite/${slug}`;
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(publicUrl);
+      setNote("Link copied ✓");
+      setTimeout(() => setNote(""), 2000);
+    } catch {
+      setNote(publicUrl);
+    }
+  }
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-6">
+      {/* Toolbar */}
+      <div className="mb-6 flex flex-wrap items-center gap-3">
+        <input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          className="flex-1 rounded-lg border border-gold-soft bg-white px-4 py-2 font-display text-xl text-emerald outline-none focus:border-gold"
+        />
+        <button
+          onClick={save}
+          disabled={pending}
+          className="rounded-lg bg-emerald px-5 py-2 font-medium text-white hover:bg-emerald-light disabled:opacity-60"
+        >
+          {saved === "saving" ? "Saving…" : saved === "done" ? "Saved ✓" : "Save"}
+        </button>
+
+        <span
+          className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${
+            status === "published"
+              ? "bg-emerald/10 text-emerald"
+              : status === "review"
+                ? "bg-blue-500/10 text-blue-600"
+                : "bg-gold/10 text-gold"
+          }`}
+        >
+          {status}
+        </span>
+        <span
+          className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${
+            paid ? "bg-emerald/10 text-emerald" : "bg-foreground/10 text-foreground/50"
+          }`}
+        >
+          {paid ? "paid ✓" : "unpaid"}
+        </span>
+      </div>
+
+      {/* Publishing controls */}
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        {status !== "review" && (
+          <button
+            onClick={() => changeStatus("review")}
+            disabled={pending}
+            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:brightness-110 disabled:opacity-60"
+          >
+            {status === "published" ? "Switch to review" : "Share for review"}
+          </button>
+        )}
+
+        <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-gold-soft bg-white px-4 py-2 text-sm font-medium text-emerald">
+          <input
+            type="checkbox"
+            checked={paid}
+            disabled={pending}
+            onChange={togglePaid}
+            className="h-4 w-4 accent-emerald"
+          />
+          Mark paid
+        </label>
+
+        {status === "published" ? (
+          <button
+            onClick={() => changeStatus("review")}
+            disabled={pending}
+            className="rounded-lg border border-gold-soft px-4 py-2 text-sm font-medium text-emerald hover:bg-background disabled:opacity-60"
+          >
+            Unpublish
+          </button>
+        ) : (
+          <button
+            onClick={() => changeStatus("published")}
+            disabled={pending || !paid}
+            title={paid ? "" : "Mark the invite paid before publishing"}
+            className="rounded-lg bg-gold px-5 py-2 text-sm font-medium text-emerald hover:brightness-105 disabled:opacity-50"
+          >
+            Publish
+          </button>
+        )}
+
+        {note && (
+          <span className="text-sm font-medium text-emerald">{note}</span>
+        )}
+      </div>
+
+      {(status === "published" || status === "review") && (
+        <div className="mb-6 flex flex-wrap items-center gap-2 rounded-lg bg-emerald/5 px-4 py-3 text-sm">
+          <span className="text-emerald">
+            {status === "published" ? "🔗 Live at:" : "🔒 Review link:"}
+          </span>
+          <a
+            href={`/invite/${slug}`}
+            target="_blank"
+            className="font-medium text-gold hover:underline"
+          >
+            {publicUrl}
+          </a>
+          <button
+            onClick={copyLink}
+            className="rounded border border-gold-soft px-2 py-0.5 text-xs font-medium text-emerald hover:bg-background"
+          >
+            Copy
+          </button>
+          {status === "review" && (
+            <span className="text-xs text-foreground/50">
+              Customer sees a watermarked preview; RSVP is locked until you publish.
+            </span>
+          )}
+        </div>
+      )}
+
+      {/* Customer access — the email that gets read-only RSVP access */}
+      <div className="mb-6 flex flex-wrap items-center gap-3 rounded-lg border border-gold-soft bg-white px-4 py-3">
+        <label className="text-sm font-medium text-emerald">
+          Customer email
+        </label>
+        <input
+          type="email"
+          value={customerEmail}
+          onChange={(e) => setCustomerEmail(e.target.value)}
+          placeholder="couple@example.com"
+          className="min-w-[220px] flex-1 rounded-lg border border-gold-soft bg-background px-3 py-2 text-sm outline-none focus:border-gold"
+        />
+        <span className="text-xs text-foreground/50">
+          This person can sign in to see this invite&apos;s RSVPs (read-only). Leave blank for none. Remember to Save.
+        </span>
+      </div>
+
+      {/* Tabs */}
+      <div className="mb-6 flex gap-1 rounded-lg border border-gold-soft bg-white p-1 text-sm">
+        {(["edit", "preview", "inbox"] as Tab[]).map((tb) => (
+          <button
+            key={tb}
+            onClick={() => setTab(tb)}
+            className={`flex-1 rounded-md px-3 py-2 font-medium capitalize transition ${
+              tab === tb
+                ? "bg-emerald text-white"
+                : "text-emerald hover:bg-background"
+            }`}
+          >
+            {tb === "inbox" ? `Inbox (${rsvps.length})` : tb}
+          </button>
+        ))}
+      </div>
+
+      {tab === "edit" && (
+        <EditForm data={data} set={set} setData={setData} />
+      )}
+
+      {tab === "preview" && (
+        <div className="overflow-hidden rounded-2xl border border-gold-soft shadow-lg">
+          <TemplateRenderer data={data} interactive={false} stage={false} />
+        </div>
+      )}
+
+      {tab === "inbox" && <Inbox rsvps={rsvps} />}
+    </div>
+  );
+}
+
+/* ----------------------------- Edit form ----------------------------- */
+
+function EditForm({
+  data,
+  set,
+  setData,
+}: {
+  data: InvitationData;
+  set: <K extends keyof InvitationData>(k: K, v: InvitationData[K]) => void;
+  setData: React.Dispatch<React.SetStateAction<InvitationData>>;
+}) {
+  return (
+    <div className="space-y-6">
+      <Group title="Template">
+        <div className="grid gap-3 sm:grid-cols-2">
+          {TEMPLATES.map((tpl) => {
+            const active = data.template === tpl.id;
+            return (
+              <button
+                key={tpl.id}
+                type="button"
+                onClick={() => set("template", tpl.id)}
+                className={`rounded-xl border p-4 text-left transition ${
+                  active
+                    ? "border-gold bg-gold/10 ring-2 ring-gold/30"
+                    : "border-gold-soft hover:bg-background"
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-lg font-semibold text-emerald">
+                    {tpl.name}
+                  </span>
+                  {active && (
+                    <span className="text-xs font-medium text-gold">Selected</span>
+                  )}
+                </div>
+                <p className="mt-1 text-xs text-foreground/60">{tpl.tagline}</p>
+              </button>
+            );
+          })}
+        </div>
+        <p className="text-xs text-foreground/50">
+          Switch templates anytime — your details carry over. Use the{" "}
+          <strong>Preview</strong> tab to see the result.
+        </p>
+      </Group>
+
+      <Group title="Opening cover">
+        <Field label="'Tap to open' text">
+          <Input
+            value={data.coverText ?? ""}
+            onChange={(v) => set("coverText", v)}
+            placeholder="Tap to Open"
+          />
+          <TextStyleControls
+            value={data.fieldStyles?.coverText}
+            onChange={(sv) => setFieldStyle(setData, "coverText", sv)}
+          />
+        </Field>
+        <UploadField
+          kind="image"
+          label="Cover background image (optional — leave blank for the default design)"
+          value={data.coverImage ?? ""}
+          onChange={(v) => set("coverImage", v)}
+        />
+      </Group>
+
+      <Group title="Headline">
+        <Field label="Heading">
+          <Input value={data.heading} onChange={(v) => set("heading", v)} />
+        </Field>
+        <Field label="Event date & time">
+          <input
+            type="datetime-local"
+            value={data.eventDate}
+            onChange={(e) => set("eventDate", e.target.value)}
+            className={inputCls}
+          />
+        </Field>
+      </Group>
+
+      <Group title="Couple">
+        <PersonFields
+          label="Groom"
+          person={data.groom}
+          onChange={(p) => set("groom", p)}
+          nameStyle={data.fieldStyles?.["groom.name"]}
+          onNameStyleChange={(sv) => setFieldStyle(setData, "groom.name", sv)}
+        />
+        <PersonFields
+          label="Bride"
+          person={data.bride}
+          onChange={(p) => set("bride", p)}
+          nameStyle={data.fieldStyles?.["bride.name"]}
+          onNameStyleChange={(sv) => setFieldStyle(setData, "bride.name", sv)}
+        />
+      </Group>
+
+      <Group title="Front page (Punjabi Virasat / Traditional)">
+        <Field label="Shabad / opening verse (shown under ੴ — leave blank to hide)">
+          <Textarea
+            value={data.shabad ?? ""}
+            onChange={(v) => set("shabad", v)}
+            placeholder="Paste your shabad / opening verse here"
+          />
+          <TextStyleControls
+            value={data.fieldStyles?.shabad}
+            onChange={(sv) => setFieldStyle(setData, "shabad", sv)}
+          />
+        </Field>
+        <Field label="Blessing label">
+          <Input
+            value={data.blessingLabel ?? ""}
+            onChange={(v) => set("blessingLabel", v)}
+            placeholder="With the blessings of grandparents"
+          />
+        </Field>
+        <Field label="Grandparents / elders (shown under the blessing label — leave blank to hide)">
+          <Textarea
+            value={data.grandparents ?? ""}
+            onChange={(v) => set("grandparents", v)}
+            placeholder="Names of grandparents or elders"
+          />
+          <TextStyleControls
+            value={data.fieldStyles?.grandparents}
+            onChange={(sv) => setFieldStyle(setData, "grandparents", sv)}
+          />
+        </Field>
+        <Field label="Invitation line">
+          <Input
+            value={data.inviteLine ?? ""}
+            onChange={(v) => set("inviteLine", v)}
+            placeholder="We cordially invite you to the"
+          />
+        </Field>
+        <Field label="Celebration title">
+          <Input
+            value={data.celebrationTitle ?? ""}
+            onChange={(v) => set("celebrationTitle", v)}
+            placeholder="Wedding Celebrations"
+          />
+        </Field>
+        <Field label="Connector between the two names">
+          <Input
+            value={data.withLabel ?? ""}
+            onChange={(v) => set("withLabel", v)}
+            placeholder="with"
+          />
+        </Field>
+      </Group>
+
+      <Group title="Welcome message">
+        <Textarea
+          value={data.welcomeMessage}
+          onChange={(v) => set("welcomeMessage", v)}
+        />
+        <TextStyleControls
+          value={data.fieldStyles?.welcomeMessage}
+          onChange={(sv) => setFieldStyle(setData, "welcomeMessage", sv)}
+        />
+      </Group>
+
+      <Group title="Media (upload a file or paste a URL)">
+        <UploadField
+          kind="image"
+          label="Hero background image"
+          value={data.heroImage}
+          onChange={(v) => set("heroImage", v)}
+        />
+        <UploadField
+          kind="audio"
+          label="Background music"
+          value={data.backgroundMusic}
+          onChange={(v) => set("backgroundMusic", v)}
+        />
+        <UploadField
+          kind="video"
+          label="Intro reveal video (plays on open — shown on Sky Blossom & Punjabi Traditional)"
+          value={data.introVideo ?? ""}
+          onChange={(v) => set("introVideo", v)}
+        />
+        {data.template === "punjabi-traditional" && (
+          <label className="flex items-center gap-2 text-sm font-medium text-emerald">
+            <input
+              type="checkbox"
+              checked={!!data.openWithVideo}
+              onChange={(e) => set("openWithVideo", e.target.checked)}
+              className="h-4 w-4 accent-gold"
+              disabled={!data.introVideo}
+            />
+            Open with the intro video instead of the curtain reveal
+            {!data.introVideo && (
+              <span className="text-xs font-normal text-foreground/50">
+                (upload a video above first)
+              </span>
+            )}
+          </label>
+        )}
+      </Group>
+
+      <Group title="Section backgrounds (optional — upload designed artwork)">
+        <p className="-mt-2 text-xs text-foreground/50">
+          Upload your own (or royalty-free / licensed) images to sit behind the
+          content, with an automatic readability overlay.
+        </p>
+        <UploadField
+          kind="image"
+          label="Hero background"
+          value={data.backgrounds?.hero ?? ""}
+          onChange={(v) =>
+            setData((d) => ({ ...d, backgrounds: { ...d.backgrounds, hero: v } }))
+          }
+        />
+        <UploadField
+          kind="image"
+          label="Body / page background (behind all sections)"
+          value={data.backgrounds?.body ?? ""}
+          onChange={(v) =>
+            setData((d) => ({ ...d, backgrounds: { ...d.backgrounds, body: v } }))
+          }
+        />
+        <UploadField
+          kind="image"
+          label="Footer background"
+          value={data.backgrounds?.footer ?? ""}
+          onChange={(v) =>
+            setData((d) => ({ ...d, backgrounds: { ...d.backgrounds, footer: v } }))
+          }
+        />
+      </Group>
+
+      <Group title="Photo slideshow">
+        <p className="-mt-2 text-xs text-foreground/50">
+          Add your photos — they appear as an auto-rotating gallery (shown on
+          templates that support it, like Sky Blossom).
+        </p>
+        <MultiImageField
+          label="Slideshow photos"
+          values={data.slideshow ?? []}
+          onChange={(urls) => set("slideshow", urls)}
+        />
+      </Group>
+
+      <Group title="Venue">
+        <Field label="Name">
+          <Input
+            value={data.venue.name}
+            onChange={(v) => set("venue", { ...data.venue, name: v })}
+          />
+        </Field>
+        <Field label="Address">
+          <Input
+            value={data.venue.address}
+            onChange={(v) => set("venue", { ...data.venue, address: v })}
+          />
+        </Field>
+        <Field label="Google Maps URL">
+          <Input
+            value={data.venue.mapsUrl}
+            onChange={(v) => set("venue", { ...data.venue, mapsUrl: v })}
+          />
+        </Field>
+      </Group>
+
+      <Group title="Dress code">
+        <Field label="Women">
+          <Input
+            value={data.dressCode.women}
+            onChange={(v) => set("dressCode", { ...data.dressCode, women: v })}
+          />
+        </Field>
+        <Field label="Men">
+          <Input
+            value={data.dressCode.men}
+            onChange={(v) => set("dressCode", { ...data.dressCode, men: v })}
+          />
+        </Field>
+      </Group>
+
+      <TimelineEditor
+        events={data.mainEvents}
+        onChange={(evs) => set("mainEvents", evs)}
+        fieldStyles={data.fieldStyles}
+        onFieldStyle={(key, sv) => setFieldStyle(setData, key, sv)}
+      />
+
+      <PreEventEditor
+        events={data.preEvents}
+        onChange={(evs) => set("preEvents", evs)}
+      />
+
+      <Group title="Additional info">
+        <Field label="Transportation">
+          <Textarea
+            value={data.transportation}
+            onChange={(v) => set("transportation", v)}
+          />
+        </Field>
+        <Field label="Accommodation">
+          <Textarea
+            value={data.accommodation}
+            onChange={(v) => set("accommodation", v)}
+          />
+        </Field>
+        <Field label="Gifts">
+          <Textarea value={data.gifts} onChange={(v) => set("gifts", v)} />
+        </Field>
+      </Group>
+
+      <Group title="RSVP section">
+        <Field label="RSVP heading">
+          <Input
+            value={data.rsvpHeading ?? ""}
+            onChange={(v) => set("rsvpHeading", v)}
+            placeholder="RSVP"
+          />
+          <TextStyleControls
+            value={data.fieldStyles?.rsvpHeading}
+            onChange={(sv) => setFieldStyle(setData, "rsvpHeading", sv)}
+          />
+        </Field>
+        <Field label="RSVP intro message (optional)">
+          <Textarea
+            value={data.rsvpIntro ?? ""}
+            onChange={(v) => set("rsvpIntro", v)}
+          />
+          <TextStyleControls
+            value={data.fieldStyles?.rsvpIntro}
+            onChange={(sv) => setFieldStyle(setData, "rsvpIntro", sv)}
+          />
+        </Field>
+        <p className="text-xs text-foreground/50">
+          Shown above the RSVP form. Turn the RSVP form on/off in the{" "}
+          <strong>Sections</strong> group below.
+        </p>
+      </Group>
+
+      <Group title="Footer (closing section)">
+        <Field label="Eyebrow label (small text above the heading)">
+          <Input
+            value={data.footerEyebrow ?? ""}
+            onChange={(v) => set("footerEyebrow", v)}
+            placeholder="With Love"
+          />
+          <TextStyleControls
+            value={data.fieldStyles?.footerEyebrow}
+            onChange={(sv) => setFieldStyle(setData, "footerEyebrow", sv)}
+          />
+        </Field>
+        <Field label="Closing heading">
+          <Input
+            value={data.footerHeading ?? ""}
+            onChange={(v) => set("footerHeading", v)}
+            placeholder="See you at the wedding"
+          />
+          <TextStyleControls
+            value={data.fieldStyles?.footerHeading}
+            onChange={(sv) => setFieldStyle(setData, "footerHeading", sv)}
+          />
+        </Field>
+        <Field label="Closing message">
+          <Input
+            value={data.closingMessage ?? ""}
+            onChange={(v) => set("closingMessage", v)}
+            placeholder="Thank you for being part of our story…"
+          />
+          <TextStyleControls
+            value={data.fieldStyles?.closingMessage}
+            onChange={(sv) => setFieldStyle(setData, "closingMessage", sv)}
+          />
+        </Field>
+        <Field label="Second line (optional — e.g. a Punjabi note)">
+          <Input
+            value={data.footerSecondary ?? ""}
+            onChange={(v) => set("footerSecondary", v)}
+            placeholder="Tuhade bina eh khushiyan adhooriyan ne — zaroor aana."
+          />
+          <TextStyleControls
+            value={data.fieldStyles?.footerSecondary}
+            onChange={(sv) => setFieldStyle(setData, "footerSecondary", sv)}
+          />
+        </Field>
+        <Field label="Closing note (optional — shown under the date)">
+          <Input
+            value={data.footerNote ?? ""}
+            onChange={(v) => set("footerNote", v)}
+            placeholder="With love, from both our families."
+          />
+          <TextStyleControls
+            value={data.fieldStyles?.footerNote}
+            onChange={(sv) => setFieldStyle(setData, "footerNote", sv)}
+          />
+        </Field>
+        <label className="flex items-center gap-2 text-sm font-medium text-emerald">
+          <input
+            type="checkbox"
+            checked={!!data.footerHideDate}
+            onChange={(e) => set("footerHideDate", e.target.checked)}
+            className="h-4 w-4 accent-gold"
+          />
+          Hide the date line (07 • 02 • 2027)
+        </label>
+        <label className="flex items-center gap-2 text-sm font-medium text-emerald">
+          <input
+            type="checkbox"
+            checked={!!data.hideBranding}
+            onChange={(e) => set("hideBranding", e.target.checked)}
+            className="h-4 w-4 accent-gold"
+          />
+          Hide &ldquo;Gathbandhan&rdquo; branding in the footer
+        </label>
+      </Group>
+
+      <Group title="Sections — toggle what guests see">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {(
+            Object.keys(data.sections) as (keyof InvitationData["sections"])[]
+          ).map((key) => (
+            <label
+              key={key}
+              className="flex items-center gap-2 rounded-lg border border-gold-soft px-3 py-2 text-sm capitalize text-emerald"
+            >
+              <input
+                type="checkbox"
+                checked={data.sections[key]}
+                onChange={(e) =>
+                  setData((d) => ({
+                    ...d,
+                    sections: { ...d.sections, [key]: e.target.checked },
+                  }))
+                }
+              />
+              {key}
+            </label>
+          ))}
+        </div>
+      </Group>
+    </div>
+  );
+}
+
+function PersonFields({
+  label,
+  person,
+  onChange,
+  nameStyle,
+  onNameStyleChange,
+}: {
+  label: string;
+  person: InvitationData["groom"];
+  onChange: (p: InvitationData["groom"]) => void;
+  nameStyle?: TextStyle;
+  onNameStyleChange?: (s: TextStyle) => void;
+}) {
+  return (
+    <div className="rounded-lg border border-gold-soft/60 p-3">
+      <p className="mb-2 text-sm font-semibold text-emerald">{label}</p>
+      <div className="grid gap-2 sm:grid-cols-2">
+        <div>
+          <Input
+            placeholder="Name"
+            value={person.name}
+            onChange={(v) => onChange({ ...person, name: v })}
+          />
+          {onNameStyleChange && (
+            <TextStyleControls value={nameStyle} onChange={onNameStyleChange} />
+          )}
+        </div>
+        <Input
+          placeholder="Parents"
+          value={person.parents}
+          onChange={(v) => onChange({ ...person, parents: v })}
+        />
+        <Input
+          placeholder="Education"
+          value={person.education}
+          onChange={(v) => onChange({ ...person, education: v })}
+        />
+        <Input
+          placeholder="Profession"
+          value={person.profession}
+          onChange={(v) => onChange({ ...person, profession: v })}
+        />
+      </div>
+    </div>
+  );
+}
+
+function TextStyleControls({
+  value,
+  onChange,
+}: {
+  value?: TextStyle;
+  onChange: (s: TextStyle) => void;
+}) {
+  const v = value ?? {};
+  const set = (patch: Partial<TextStyle>) => onChange({ ...v, ...patch });
+  const touched = !!(v.size || v.bold || v.font || v.color);
+  const btn =
+    "flex h-7 min-w-7 items-center justify-center rounded border border-gold-soft px-1.5 text-xs font-medium text-emerald hover:bg-background";
+  return (
+    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+      <span className="text-xs text-foreground/50">Style:</span>
+      <button type="button" onClick={() => set({ size: (v.size ?? 0) - 1 })} className={btn} aria-label="Smaller">
+        A−
+      </button>
+      <span className="w-6 text-center text-xs text-foreground/60">
+        {(v.size ?? 0) > 0 ? `+${v.size}` : v.size ?? 0}
+      </span>
+      <button type="button" onClick={() => set({ size: (v.size ?? 0) + 1 })} className={btn} aria-label="Bigger">
+        A+
+      </button>
+      <button
+        type="button"
+        onClick={() => set({ bold: !v.bold })}
+        className={`${btn} ${v.bold ? "bg-gold/15 ring-1 ring-gold/40" : ""}`}
+        aria-label="Bold"
+      >
+        <strong>B</strong>
+      </button>
+      <select
+        value={v.font ?? "default"}
+        onChange={(e) => set({ font: e.target.value })}
+        className="h-7 rounded border border-gold-soft bg-white px-1.5 text-xs text-emerald"
+        aria-label="Font"
+      >
+        {FONT_OPTIONS.map((f) => (
+          <option key={f.value} value={f.value}>
+            {f.label}
+          </option>
+        ))}
+      </select>
+      <input
+        type="color"
+        value={v.color || "#2d3a23"}
+        onChange={(e) => set({ color: e.target.value })}
+        className="h-7 w-8 cursor-pointer rounded border border-gold-soft bg-white"
+        aria-label="Text colour"
+      />
+      {touched && (
+        <button type="button" onClick={() => onChange({})} className="text-xs font-medium text-gold hover:underline">
+          reset
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** Merge a per-field text style into data.fieldStyles[key]. */
+function setFieldStyle(
+  setData: React.Dispatch<React.SetStateAction<InvitationData>>,
+  key: string,
+  s: TextStyle,
+) {
+  setData((d) => ({ ...d, fieldStyles: { ...d.fieldStyles, [key]: s } }));
+}
+
+function TimelineEditor({
+  events,
+  onChange,
+  fieldStyles,
+  onFieldStyle,
+}: {
+  events: TimelineEvent[];
+  onChange: (e: TimelineEvent[]) => void;
+  fieldStyles?: InvitationData["fieldStyles"];
+  onFieldStyle: (key: string, s: TextStyle) => void;
+}) {
+  function update(i: number, patch: Partial<TimelineEvent>) {
+    onChange(events.map((e, idx) => (idx === i ? { ...e, ...patch } : e)));
+  }
+  return (
+    <Group title="Program timeline">
+      {events.map((ev, i) => (
+        <div key={i} className="space-y-3 rounded-lg border border-gold-soft/60 p-3">
+          <div className="grid gap-3 sm:grid-cols-3">
+            <StyledField
+              label="Day"
+              placeholder="Day"
+              value={ev.day}
+              onChange={(v) => update(i, { day: v })}
+              styleKey={`mainEvents.${i}.day`}
+              fieldStyles={fieldStyles}
+              onFieldStyle={onFieldStyle}
+            />
+            <StyledField
+              label="Date"
+              placeholder="Date"
+              value={ev.date}
+              onChange={(v) => update(i, { date: v })}
+              styleKey={`mainEvents.${i}.date`}
+              fieldStyles={fieldStyles}
+              onFieldStyle={onFieldStyle}
+            />
+            <StyledField
+              label="Time"
+              placeholder="Time"
+              value={ev.time}
+              onChange={(v) => update(i, { time: v })}
+              styleKey={`mainEvents.${i}.time`}
+              fieldStyles={fieldStyles}
+              onFieldStyle={onFieldStyle}
+            />
+          </div>
+          <StyledField
+            label="Title"
+            placeholder="Title"
+            value={ev.title}
+            onChange={(v) => update(i, { title: v })}
+            styleKey={`mainEvents.${i}.title`}
+            fieldStyles={fieldStyles}
+            onFieldStyle={onFieldStyle}
+          />
+          <StyledField
+            label="Venue / location name"
+            placeholder="Venue / location name"
+            value={ev.venue ?? ""}
+            onChange={(v) => update(i, { venue: v })}
+            styleKey={`mainEvents.${i}.venue`}
+            fieldStyles={fieldStyles}
+            onFieldStyle={onFieldStyle}
+          />
+          <StyledField
+            label="Note"
+            placeholder="Note"
+            value={ev.note}
+            onChange={(v) => update(i, { note: v })}
+            styleKey={`mainEvents.${i}.note`}
+            fieldStyles={fieldStyles}
+            onFieldStyle={onFieldStyle}
+          />
+          <div className="mt-3 flex items-center gap-3">
+            <label className="text-sm font-medium text-emerald">
+              Card background colour
+            </label>
+            <input
+              type="color"
+              value={ev.cardColor || "#F1E5DA"}
+              onChange={(e) => update(i, { cardColor: e.target.value })}
+              className="h-9 w-12 cursor-pointer rounded border border-gold-soft bg-white"
+              aria-label="Card background colour"
+            />
+            <span className="text-xs text-foreground/50">
+              {ev.cardColor || "template default"}
+            </span>
+            {ev.cardColor && (
+              <button
+                type="button"
+                onClick={() => update(i, { cardColor: undefined })}
+                className="text-xs font-medium text-gold hover:underline"
+              >
+                Reset
+              </button>
+            )}
+          </div>
+          <div className="mt-3">
+            <UploadField
+              kind="image"
+              label="Photo (optional)"
+              value={ev.image ?? ""}
+              onChange={(v) => update(i, { image: v })}
+            />
+          </div>
+          <RemoveBtn onClick={() => onChange(events.filter((_, idx) => idx !== i))} />
+        </div>
+      ))}
+      <AddBtn
+        onClick={() =>
+          onChange([...events, { day: "", date: "", time: "", title: "", note: "" }])
+        }
+      >
+        + Add timeline event
+      </AddBtn>
+    </Group>
+  );
+}
+
+/** A labelled text input with its own per-field text-style controls. */
+function StyledField({
+  label,
+  value,
+  onChange,
+  placeholder,
+  styleKey,
+  fieldStyles,
+  onFieldStyle,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+  styleKey: string;
+  fieldStyles?: InvitationData["fieldStyles"];
+  onFieldStyle: (key: string, s: TextStyle) => void;
+}) {
+  return (
+    <div>
+      <label className="mb-1 block text-xs font-medium text-emerald">
+        {label}
+      </label>
+      <Input value={value} onChange={onChange} placeholder={placeholder} />
+      <TextStyleControls
+        value={fieldStyles?.[styleKey]}
+        onChange={(sv) => onFieldStyle(styleKey, sv)}
+      />
+    </div>
+  );
+}
+
+function PreEventEditor({
+  events,
+  onChange,
+}: {
+  events: PreEvent[];
+  onChange: (e: PreEvent[]) => void;
+}) {
+  function update(i: number, patch: Partial<PreEvent>) {
+    onChange(events.map((e, idx) => (idx === i ? { ...e, ...patch } : e)));
+  }
+  return (
+    <Group title="Pre-wedding events">
+      {events.map((ev, i) => (
+        <div key={i} className="rounded-lg border border-gold-soft/60 p-3">
+          <div className="grid gap-2 sm:grid-cols-2">
+            <Input placeholder="Date" value={ev.date} onChange={(v) => update(i, { date: v })} />
+            <Input placeholder="Time" value={ev.time} onChange={(v) => update(i, { time: v })} />
+            <Input placeholder="Title" value={ev.title} onChange={(v) => update(i, { title: v })} />
+            <Input placeholder="Location" value={ev.location} onChange={(v) => update(i, { location: v })} />
+          </div>
+          <RemoveBtn onClick={() => onChange(events.filter((_, idx) => idx !== i))} />
+        </div>
+      ))}
+      <AddBtn
+        onClick={() =>
+          onChange([...events, { date: "", time: "", title: "", location: "" }])
+        }
+      >
+        + Add pre-wedding event
+      </AddBtn>
+    </Group>
+  );
+}
+
+/* ----------------------------- Inbox ----------------------------- */
+
+function Inbox({ rsvps }: { rsvps: Rsvp[] }) {
+  if (!rsvps.length) {
+    return (
+      <div className="rounded-2xl border border-dashed border-gold-soft bg-white p-12 text-center text-foreground/60">
+        No RSVPs yet. Share your published invitation to start collecting
+        responses.
+      </div>
+    );
+  }
+  const yes = rsvps.filter((r) => r.attending).length;
+  return (
+    <div>
+      <div className="mb-4 flex gap-4 text-sm">
+        <span className="rounded-lg bg-emerald/10 px-3 py-1.5 text-emerald">
+          Attending: {yes}
+        </span>
+        <span className="rounded-lg bg-red-50 px-3 py-1.5 text-red-600">
+          Declined: {rsvps.length - yes}
+        </span>
+      </div>
+      <div className="space-y-3">
+        {rsvps.map((r) => (
+          <div
+            key={r.id}
+            className="rounded-xl border border-gold-soft bg-white p-4"
+          >
+            <div className="flex items-center justify-between">
+              <p className="font-medium text-emerald">{r.guest_name}</p>
+              <span
+                className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                  r.attending
+                    ? "bg-emerald/10 text-emerald"
+                    : "bg-red-50 text-red-600"
+                }`}
+              >
+                {r.attending ? "Attending" : "Declined"}
+              </span>
+            </div>
+            {r.message && (
+              <p className="mt-1 text-sm text-foreground/70">{r.message}</p>
+            )}
+            <p className="mt-1 text-xs text-foreground/40">
+              {new Date(r.created_at).toLocaleString()}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ----------------------------- UI atoms ----------------------------- */
+
+const inputCls =
+  "w-full rounded-lg border border-gold-soft bg-white px-3 py-2 text-sm outline-none focus:border-gold";
+
+function Input({
+  value,
+  onChange,
+  placeholder,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+}) {
+  return (
+    <input
+      value={value}
+      placeholder={placeholder}
+      onChange={(e) => onChange(e.target.value)}
+      className={inputCls}
+    />
+  );
+}
+
+function Textarea({
+  value,
+  onChange,
+  placeholder,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+}) {
+  return (
+    <textarea
+      value={value}
+      rows={3}
+      placeholder={placeholder}
+      onChange={(e) => onChange(e.target.value)}
+      className={inputCls}
+    />
+  );
+}
+
+function Group({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="rounded-2xl border border-gold-soft bg-white p-5">
+      <h3 className="mb-4 font-display text-xl font-semibold text-emerald">
+        {title}
+      </h3>
+      <div className="space-y-3">{children}</div>
+    </section>
+  );
+}
+
+function Field({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <label className="block">
+      <span className="mb-1 block text-sm font-medium text-emerald">
+        {label}
+      </span>
+      {children}
+    </label>
+  );
+}
+
+function AddBtn({
+  onClick,
+  children,
+}: {
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="rounded-lg border border-dashed border-gold px-3 py-2 text-sm font-medium text-gold hover:bg-gold/5"
+    >
+      {children}
+    </button>
+  );
+}
+
+function RemoveBtn({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="mt-2 text-xs font-medium text-red-500 hover:underline"
+    >
+      Remove
+    </button>
+  );
+}

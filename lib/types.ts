@@ -1,0 +1,146 @@
+export type AccessStatus = "pending" | "approved" | "rejected";
+export type UserRole = "customer" | "admin";
+export type InvitationStatus = "draft" | "review" | "published";
+
+export interface Profile {
+  id: string;
+  email: string;
+  full_name: string | null;
+  role: UserRole;
+  access_status: AccessStatus;
+  request_note: string | null;
+  created_at: string;
+  reviewed_at: string | null;
+}
+
+export interface TimelineEvent {
+  day: string;
+  date: string;
+  time: string;
+  title: string;
+  note: string;
+  /** Optional venue/location name for this function. */
+  venue?: string;
+  /** Optional photo for this function/event card. */
+  image?: string;
+  /** Optional background color for the function card (hex). Blank = template default. */
+  cardColor?: string;
+}
+
+export interface PreEvent {
+  date: string;
+  time: string;
+  title: string;
+  location: string;
+}
+
+/** The full editable content of an invitation, stored as JSONB. */
+export interface InvitationData {
+  template: string;
+  language: "en" | "ar";
+  heading: string;
+  groom: {
+    name: string;
+    parents: string;
+    education: string;
+    profession: string;
+  };
+  bride: {
+    name: string;
+    parents: string;
+    education: string;
+    profession: string;
+  };
+  welcomeMessage: string;
+  eventDate: string; // ISO datetime — used for reveal + countdown + privacy window
+  heroImage: string;
+  slideshow: string[];
+  backgroundMusic: string;
+  /** Optional opening reveal video (mp4) that plays before the invitation. */
+  introVideo?: string;
+  /** Punjabi Traditional only: open with the intro video instead of the
+   *  curtain reveal. Needs introVideo set; falls back to the curtain otherwise. */
+  openWithVideo?: boolean;
+  mainEvents: TimelineEvent[];
+  venue: { name: string; address: string; mapsUrl: string };
+  dressCode: { women: string; men: string };
+  preEvents: PreEvent[];
+  transportation: string;
+  accommodation: string;
+  gifts: string;
+  /** Footer: closing line (falls back to a default), an optional custom note,
+   *  and whether to hide the "Gathbandhan" platform branding. */
+  closingMessage?: string;
+  footerNote?: string;
+  hideBranding?: boolean;
+  /** Footer heading block (fall back to defaults): a small eyebrow label, the
+   *  big heading, and an optional second line under the closing message. */
+  footerEyebrow?: string;
+  footerHeading?: string;
+  footerSecondary?: string;
+  /** Hide the auto-formatted "DD • MM • YYYY" date line in the footer. */
+  footerHideDate?: boolean;
+  /** Custom RSVP section heading + intro message (fall back to defaults). */
+  rsvpHeading?: string;
+  rsvpIntro?: string;
+  /** Text on the opening cover ("Tap to Open"). */
+  coverText?: string;
+  /** Optional background image for the opening cover (upload or URL). */
+  coverImage?: string;
+  /** Gurbani / shabad couplet shown under the Ik Onkar on the Punjabi Virasat hero.
+   *  No default — hidden when blank. */
+  shabad?: string;
+  /** Grandparents' names, shown under the blessing label. Hidden when blank. */
+  grandparents?: string;
+  /** Front-page framing wording (editable; fall back to generic English defaults). */
+  blessingLabel?: string;
+  inviteLine?: string;
+  celebrationTitle?: string;
+  withLabel?: string;
+  /** Optional per-area background images (uploaded by the user). */
+  backgrounds?: {
+    hero?: string;
+    body?: string;
+    footer?: string;
+  };
+  /** Per-field text styling (size/bold/font/color), keyed by field id such as
+   *  "groom.name", "bride.name", "heading", "welcomeMessage". */
+  fieldStyles?: Record<
+    string,
+    { size?: number; bold?: boolean; font?: string; color?: string }
+  >;
+  sections: {
+    scratch: boolean;
+    countdown: boolean;
+    dressCode: boolean;
+    preEvents: boolean;
+    transportation: boolean;
+    accommodation: boolean;
+    gifts: boolean;
+    rsvp: boolean;
+  };
+}
+
+export interface Invitation {
+  id: string;
+  user_id: string;
+  slug: string;
+  title: string;
+  status: InvitationStatus;
+  data: InvitationData;
+  /** Email of the customer who gets read-only access to this invite's RSVPs. */
+  customer_email: string | null;
+  /** Set when the invite has been paid for. Publishing is blocked until this is set. */
+  paid_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Rsvp {
+  id: string;
+  invitation_id: string;
+  guest_name: string;
+  attending: boolean;
+  message: string | null;
+  created_at: string;
+}

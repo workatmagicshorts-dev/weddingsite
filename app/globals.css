@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf7f2;
+  --foreground: #1c1b19;
+  --emerald: #0b3d2e;
+  --emerald-light: #145c43;
+  --gold: #c9a24b;
+  --gold-soft: #e7d4a3;
+  /* Royal Heritage (cream / sage / forest) palette */
+  --cream: #f1ead9;
+  --cream-deep: #e7dcc4;
+  --sage: #8c9a6d;
+  --sage-deep: #6f7d53;
+  --forest: #33432a;
+  --heritage-gold: #a9833f;
+  /* Punjabi Shaan (festive) palette */
+  --marigold: #f7a60b;
+  --saffron: #ff6b00;
+  --fuchsia: #d6246e;
+  --magenta: #a4123f;
+  --royal: #1e3a8a;
+  --maroon: #6d1028;
+  --festive-gold: #f0c040;
+  --festive-cream: #fff6e2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-emerald: var(--emerald);
+  --color-emerald-light: var(--emerald-light);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-forest: var(--forest);
+  --color-heritage-gold: var(--heritage-gold);
+  --color-marigold: var(--marigold);
+  --color-saffron: var(--saffron);
+  --color-fuchsia: var(--fuchsia);
+  --color-magenta: var(--magenta);
+  --color-royal: var(--royal);
+  --color-maroon: var(--maroon);
+  --color-festive-gold: var(--festive-gold);
+  --color-festive-cream: var(--festive-cream);
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-inter);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-script {
+  font-family: var(--font-script), "Pinyon Script", cursive;
+}
+
+.font-festive {
+  font-family: var(--font-festive), "Baloo Paaji 2", system-ui, sans-serif;
+}
+
+.font-deva {
+  font-family: var(--font-deva), "Tiro Devanagari Hindi", serif;
+}
+
+/* ---- invitation "slide deck": full-screen snap + scroll reveal ----
+   Added by InviteStage. Before its JS adds `stage-ready`, the invite is a
+   plain scrolling page (graceful fallback), so no section ever starts hidden
+   on first paint. */
+.invite-stage.stage-ready {
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+/* Scroll reveal — applies to every staged section (both modes). */
+.invite-stage.stage-ready section {
+  opacity: 0;
+  transform: translateY(40px) scale(0.97);
+  transition:
+    opacity 0.7s ease,
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.invite-stage.stage-ready section.in-view {
+  opacity: 1;
+  transform: none;
+}
+/* Full-screen "slide deck" mode (default). Flow mode skips this, so sections
+   sit at their own natural height/padding with a small gap. */
+.invite-stage:not(.flow).stage-ready section {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .invite-stage.stage-ready section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Staggered child reveal — opt in by adding `reveal-seq` to a content wrapper.
+   Its direct children fade + slide up one after another as the section scrolls
+   into view. Only active after JS adds `stage-ready`, so no-JS stays visible. */
+.invite-stage.stage-ready section .reveal-seq > * {
+  opacity: 0;
+  transform: translateY(46px) scale(0.92);
+  filter: blur(6px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.7s ease;
+  will-change: transform, opacity;
+}
+.invite-stage.stage-ready section.in-view .reveal-seq > * {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+/* Let the children carry the motion — the section itself doesn't also slide. */
+.invite-stage.stage-ready section:has(.reveal-seq) {
+  transform: none;
+}
+.invite-stage.stage-ready section.in-view .reveal-seq > *:nth-child(1) { transition-delay: 0.05s; }
+.invite-stage.stage-ready section.in-view .reveal-seq > *:nth-child(2) { transition-delay: 0.16s; }
+.invite-stage.stage-ready section.in-view .reveal-seq > *:nth-child(3) { transition-delay: 0.27s; }
+.invite-stage.stage-ready section.in-view .reveal-seq > *:nth-child(4) { transition-delay: 0.38s; }
+.invite-stage.stage-ready section.in-view .reveal-seq > *:nth-child(5) { transition-delay: 0.49s; }
+.invite-stage.stage-ready section.in-view .reveal-seq > *:nth-child(6) { transition-delay: 0.60s; }
+.invite-stage.stage-ready section.in-view .reveal-seq > *:nth-child(7) { transition-delay: 0.71s; }
+.invite-stage.stage-ready section.in-view .reveal-seq > *:nth-child(8) { transition-delay: 0.82s; }
+.invite-stage.stage-ready section.in-view .reveal-seq > *:nth-child(9) { transition-delay: 0.93s; }
+.invite-stage.stage-ready section.in-view .reveal-seq > *:nth-child(10) { transition-delay: 1.04s; }
+.invite-stage.stage-ready section.in-view .reveal-seq > *:nth-child(11) { transition-delay: 1.15s; }
+.invite-stage.stage-ready section.in-view .reveal-seq > *:nth-child(n + 12) { transition-delay: 1.26s; }
+@media (prefers-reduced-motion: reduce) {
+  .invite-stage.stage-ready section .reveal-seq > * {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+/* Global "bolder text" toggle — thickens every glyph uniformly, regardless of
+   each element's own font-weight class. */
+.inv-bold {
+  -webkit-text-stroke: 0.4px currentColor;
+}
+
+/* ---- shared animations ---- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fadeUp 0.8s ease both; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+.animate-sparkle { animation: sparkle 2.5s ease-in-out infinite; }
+
+.gold-text {
+  background: linear-gradient(90deg, #b4872f, #e7d4a3, #b4872f);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ---- Royal Heritage template ---- */
+@keyframes curtainLeft { to { transform: translateX(-102%); } }
+@keyframes curtainRight { to { transform: translateX(102%); } }
+.curtain-open-left { animation: curtainLeft 2.2s cubic-bezier(0.7, 0, 0.3, 1) forwards; }
+.curtain-open-right { animation: curtainRight 2.2s cubic-bezier(0.7, 0, 0.3, 1) forwards; }
+
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+.animate-bob { animation: bob 1.8s ease-in-out infinite; }
+
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-ticker { animation: ticker 24s linear infinite; }
+
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+.animate-breathe { animation: breathe 3.5s ease-in-out infinite; }
+
+/* Pleated curtain fabric + soft botanical wash */
+.curtain-fabric {
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(0,0,0,0.05) 0px, rgba(255,255,255,0.35) 10px,
+      rgba(0,0,0,0.06) 22px, rgba(255,255,255,0.15) 34px),
+    linear-gradient(180deg, #f3ecdc, #e4d8bf);
+}
+.leaf-wash {
+  background-color: #8c9a6d;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255,255,255,0.08) 0 2px, transparent 3px),
+    radial-gradient(circle at 80% 60%, rgba(0,0,0,0.06) 0 2px, transparent 3px),
+    radial-gradient(ellipse at 10% 80%, rgba(111,125,83,0.55), transparent 45%),
+    radial-gradient(ellipse at 90% 15%, rgba(111,125,83,0.55), transparent 45%);
+}
+
+/* ---- Punjabi Shaan (festive) template ---- */
+@keyframes floatPetal {
+  0% { transform: translateY(-8vh) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.95; }
+  100% { transform: translateY(108vh) rotate(380deg); opacity: 0.25; }
+}
+.animate-petal { animation: floatPetal linear infinite; }
+
+@keyframes dholPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.09); } }
+.animate-dhol { animation: dholPulse 0.9s ease-in-out infinite; }
+
+@keyframes sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.animate-sway { animation: sway 3s ease-in-out infinite; transform-origin: top center; }
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animate-gradient { background-size: 300% 300%; animation: gradientShift 9s ease infinite; }
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.8) translateY(24px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-pop { animation: popIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+@keyframes confettiFall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+.animate-confetti { animation: confettiFall linear forwards; }
+
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spinSlow 18s linear infinite; }
+
+/* Festive phulkari-style diagonal weave */
+.phulkari {
+  background-color: #fff6e2;
+  background-image:
+    repeating-linear-gradient(45deg,
+      rgba(214,36,110,0.10) 0 10px, transparent 10px 20px),
+    repeating-linear-gradient(-45deg,
+      rgba(247,166,11,0.12) 0 10px, transparent 10px 20px),
+    repeating-linear-gradient(45deg,
+      rgba(30,58,138,0.08) 0 20px, transparent 20px 40px);
+}
+.festive-card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.festive-card-hover:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 14px 34px rgba(109,16,40,0.25); }
+
+/* ---- Royal Rajwada template ---- */
+/* Teal sky fading to sandstone — the palace backdrop */
+.palace-sky {
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(232,201,138,0.9), transparent 55%),
+    linear-gradient(180deg, #14617f 0%, #2a8fb0 42%, #7fb0a6 68%, #d7b877 100%);
+}
+/* Turmeric / saffron handmade-paper texture */
+.saffron-paper {
+  background-color: #d79a2b;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(255,230,170,0.55) 0, transparent 30%),
+    radial-gradient(circle at 80% 15%, rgba(200,120,20,0.45) 0, transparent 35%),
+    radial-gradient(circle at 65% 80%, rgba(255,235,180,0.4) 0, transparent 35%),
+    radial-gradient(circle at 10% 85%, rgba(180,100,10,0.4) 0, transparent 35%),
+    linear-gradient(135deg, #e3ad3e, #c9851d 55%, #d99a2b);
+}
+/* Gold filigree frame (use rounded-full for the oval cartouche) */
+.gold-frame {
+  border: 5px solid transparent;
+  background:
+    linear-gradient(#fffaf0, #fffaf0) padding-box,
+    linear-gradient(135deg, #8a5a12, #f0c75a, #b8860b, #f7e6a8, #8a5a12) border-box;
+  box-shadow: 0 10px 30px rgba(90,50,10,0.3), inset 0 0 0 2px rgba(255,255,255,0.4);
+}
+@keyframes petalDrift {
+  0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translateY(112vh) translateX(40px) rotate(360deg); opacity: 0.2; }
+}
+.animate-petal-drift { animation: petalDrift linear infinite; }
+
+/* ---- Blush Rosa template: decorative floral frame around content ---- */
+/* Uses border-image so the corner roses stay intact at any size, while the
+   `fill` keyword paints the cream center behind the content. */
+.rose-frame {
+  border-style: solid;
+  border-width: clamp(44px, 11vw, 96px);
+  border-image-source: url("/frames/rose-border.jpg");
+  border-image-slice: 26% fill;
+  border-image-width: clamp(44px, 11vw, 96px);
+  border-image-repeat: stretch;
+  background-color: #fdf7ee;
+  background-clip: padding-box;
+}

@@ -1,0 +1,71 @@
+"use client";
+
+import type { InvitationData } from "@/lib/types";
+import { RoyalGraceTemplate } from "./RoyalGraceTemplate";
+import { RoyalHeritageTemplate } from "./RoyalHeritageTemplate";
+import { PunjabiShaanTemplate } from "./PunjabiShaanTemplate";
+import { RoyalRajwadaTemplate } from "./RoyalRajwadaTemplate";
+import { BlushRosaTemplate } from "./BlushRosaTemplate";
+import { SkyBlossomTemplate } from "./SkyBlossomTemplate";
+import { InviteStage } from "./InviteStage";
+import { PreviewContext } from "./PreviewContext";
+import { PreviewWatermark } from "./PreviewWatermark";
+
+export function TemplateRenderer({
+  data,
+  invitationId,
+  interactive = false,
+  stage = true,
+  preview = false,
+}: {
+  data: InvitationData;
+  invitationId?: string;
+  interactive?: boolean;
+  /** Full-screen slide-snap + scroll reveal. Off for the dashboard preview. */
+  stage?: boolean;
+  /** Locked "review" preview: draw a watermark + disable the RSVP form. */
+  preview?: boolean;
+}) {
+  // In a locked preview, RSVP must never submit for real.
+  const props = { data, invitationId, interactive: interactive && !preview };
+  const template = (() => {
+    switch (data.template) {
+      case "royal-grace":
+        return <RoyalGraceTemplate {...props} />;
+      case "punjabi-shaan":
+        return <PunjabiShaanTemplate {...props} />;
+      case "royal-rajwada":
+        return <RoyalRajwadaTemplate {...props} />;
+      case "blush-rosa":
+        return <BlushRosaTemplate {...props} />;
+      case "sky-blossom":
+        return <SkyBlossomTemplate {...props} />;
+      case "punjabi-virasat":
+      // Punjabi Traditional shares the Punjabi Virasat design.
+      case "punjabi-traditional":
+      // Back-compat: the template was formerly "royal-heritage".
+      case "royal-heritage":
+      default:
+        return <RoyalHeritageTemplate {...props} />;
+    }
+  })();
+
+  // These templates flow (sections at a natural gap) instead of full-screen slides.
+  const compact = [
+    "sky-blossom",
+    "punjabi-virasat",
+    "punjabi-traditional",
+    "royal-heritage",
+  ].includes(data.template);
+  const staged = stage ? (
+    <InviteStage compact={compact}>{template}</InviteStage>
+  ) : (
+    template
+  );
+  return (
+    <PreviewContext.Provider value={preview}>
+      {staged}
+      {preview && <PreviewWatermark />}
+    </PreviewContext.Provider>
+  );
+}
