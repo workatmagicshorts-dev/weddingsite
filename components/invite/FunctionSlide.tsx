@@ -124,7 +124,19 @@ export function FunctionSlide({
           )}
           {ev.venue && (
             <p className={`mt-3 font-display text-lg ${v.accent}`}>
-              📍 <StyledText s={venueStyle}>{ev.venue}</StyledText>
+              📍{" "}
+              {ev.venueMapUrl ? (
+                <a
+                  href={ev.venueMapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-dotted underline-offset-4 transition-opacity hover:opacity-70"
+                >
+                  <StyledText s={venueStyle}>{ev.venue}</StyledText>
+                </a>
+              ) : (
+                <StyledText s={venueStyle}>{ev.venue}</StyledText>
+              )}
             </p>
           )}
         </div>

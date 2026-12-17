@@ -1087,6 +1087,13 @@ function TimelineEditor({
             fieldStyles={fieldStyles}
             onFieldStyle={onFieldStyle}
           />
+          <Field label="Google Maps link (optional)">
+            <Input
+              value={ev.venueMapUrl ?? ""}
+              onChange={(v) => update(i, { venueMapUrl: v })}
+              placeholder="https://maps.google.com/..."
+            />
+          </Field>
           <StyledField
             label="Note"
             placeholder="Note"

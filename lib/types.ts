@@ -21,6 +21,9 @@ export interface TimelineEvent {
   note: string;
   /** Optional venue/location name for this function. */
   venue?: string;
+  /** Optional Google Maps link. When set, the venue name on the invite
+   *  becomes a clickable link to this location. */
+  venueMapUrl?: string;
   /** Optional photo for this function/event card. */
   image?: string;
   /** Optional background color for the function card (hex). Blank = template default. */
