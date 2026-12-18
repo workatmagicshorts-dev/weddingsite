@@ -649,6 +649,21 @@ function EditForm({
       icon: "✉️",
       content: (
     <>
+      {data.template === "punjabi-traditional" && (
+        <Group title="Showcase image (optional)">
+          <UploadField
+            kind="image"
+            label="Image shown just before RSVP & footer"
+            value={data.showcaseImage ?? ""}
+            onChange={(v) => set("showcaseImage", v)}
+          />
+          <p className="text-xs text-foreground/50">
+            A full-width photo with no text, like a function card. Leave blank
+            to hide the section.
+          </p>
+        </Group>
+      )}
+
       <Group title="RSVP section">
         <Field label="RSVP heading">
           <Input

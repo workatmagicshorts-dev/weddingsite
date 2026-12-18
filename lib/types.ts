@@ -89,6 +89,9 @@ export interface InvitationData {
   /** Custom RSVP section heading + intro message (fall back to defaults). */
   rsvpHeading?: string;
   rsvpIntro?: string;
+  /** Punjabi Traditional only: optional full-width image shown just before the
+   *  RSVP + footer sections (no text, like a function photo). Hidden when blank. */
+  showcaseImage?: string;
   /** Text on the opening cover ("Tap to Open"). */
   coverText?: string;
   /** Optional background image for the opening cover (upload or URL). */

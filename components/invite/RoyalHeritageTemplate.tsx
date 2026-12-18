@@ -496,6 +496,20 @@ export function RoyalHeritageTemplate({
         </Section>
       )}
 
+      {/* ---------- Showcase image (Traditional only, optional) ---------- */}
+      {data.template === "punjabi-traditional" && data.showcaseImage && (
+        <section className="px-5 py-12">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={data.showcaseImage}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="mx-auto w-full max-w-md rounded-[28px] object-cover shadow-lg"
+          />
+        </section>
+      )}
+
       {/* ---------- RSVP ---------- */}
       {s.rsvp && (
         <Section>
