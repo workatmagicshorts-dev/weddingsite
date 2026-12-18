@@ -395,10 +395,24 @@ function EditForm({
                 checked={data.heroSymbol === "ganesh"}
                 onChange={() => set("heroSymbol", "ganesh")}
               />
-              <span className="text-xl" lang="hi">ॐ</span> Om / Ganesh
+              <span className="text-xl" lang="hi">ॐ</span> Ganesh
             </label>
           </div>
         </Field>
+        {data.heroSymbol === "ganesh" && (
+          <div className="space-y-2">
+            <UploadField
+              kind="image"
+              label="Ganesha icon image"
+              value={data.ganeshImage ?? ""}
+              onChange={(v) => set("ganeshImage", v)}
+            />
+            <p className="text-xs text-foreground/50">
+              Shown at the top of the front page. A transparent PNG works best.
+              Leave blank to show ॐ instead.
+            </p>
+          </div>
+        )}
         <Field label="Shabad / opening verse (shown under the top symbol — leave blank to hide)">
           <Textarea
             value={data.shabad ?? ""}

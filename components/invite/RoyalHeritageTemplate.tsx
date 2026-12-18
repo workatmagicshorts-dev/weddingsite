@@ -310,15 +310,24 @@ export function RoyalHeritageTemplate({
         )}
         <HeritageFrame className="animate-fade-up z-10 w-full max-w-md">
           <div className="reveal-seq flex flex-col items-center px-[15%] pb-[27%] pt-[28%] text-center text-forest">
-            {/* Sacred symbol: Ik Onkar (default) or Om / Ganesh */}
+            {/* Sacred symbol: Ik Onkar (default) or Ganesh */}
             {data.heroSymbol === "ganesh" ? (
-              <p
-                className="font-deva text-4xl font-bold leading-none text-heritage-gold sm:text-5xl"
-                lang="hi"
-                aria-label="Om"
-              >
-                ॐ
-              </p>
+              data.ganeshImage ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={data.ganeshImage}
+                  alt="Ganesha"
+                  className="h-20 w-20 object-contain sm:h-24 sm:w-24"
+                />
+              ) : (
+                <p
+                  className="font-deva text-4xl font-bold leading-none text-heritage-gold sm:text-5xl"
+                  lang="hi"
+                  aria-label="Om"
+                >
+                  ॐ
+                </p>
+              )
             ) : (
               <p
                 className="text-4xl font-bold leading-none text-heritage-gold sm:text-5xl"
