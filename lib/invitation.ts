@@ -146,6 +146,16 @@ export function defaultInvitationData(): InvitationData {
   };
 }
 
+/** Normalise a user-typed slug into a URL-safe path segment (no suffix). */
+export function normalizeSlug(input: string): string {
+  return input
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60);
+}
+
 /** A URL-safe random-ish slug derived from a title. */
 export function slugify(title: string, suffix: string): string {
   const base = title

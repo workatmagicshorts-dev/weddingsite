@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { saveInvitation, setStatus, setPaid } from "@/app/dashboard/actions";
-import { TEMPLATES } from "@/lib/invitation";
+import { TEMPLATES, normalizeSlug } from "@/lib/invitation";
 import { TemplateRenderer } from "@/components/invite/TemplateRenderer";
 import { UploadField } from "@/components/UploadField";
 import { MultiImageField } from "@/components/MultiImageField";
@@ -19,7 +19,7 @@ type Tab = "edit" | "preview" | "inbox";
 
 export function InvitationEditor({
   id,
-  slug,
+  initialSlug,
   initialTitle,
   initialStatus,
   initialPaid,
@@ -28,7 +28,7 @@ export function InvitationEditor({
   rsvps,
 }: {
   id: string;
-  slug: string;
+  initialSlug: string;
   initialTitle: string;
   initialStatus: InvitationStatus;
   initialPaid: boolean;
@@ -37,6 +37,7 @@ export function InvitationEditor({
   rsvps: Rsvp[];
 }) {
   const [title, setTitle] = useState(initialTitle);
+  const [slug, setSlug] = useState(initialSlug);
   const [data, setData] = useState<InvitationData>(initialData);
   const [customerEmail, setCustomerEmail] = useState(initialCustomerEmail);
   const [status, setLocalStatus] = useState<InvitationStatus>(initialStatus);
@@ -52,8 +53,14 @@ export function InvitationEditor({
 
   function save() {
     setSaved("saving");
+    setNote("");
     startTransition(async () => {
-      await saveInvitation(id, { title, data, customerEmail });
+      const res = await saveInvitation(id, { title, data, customerEmail, slug });
+      if (res?.error) {
+        setSaved("idle");
+        setNote(res.error);
+        return;
+      }
       setSaved("done");
       setTimeout(() => setSaved("idle"), 2000);
     });
@@ -62,7 +69,11 @@ export function InvitationEditor({
   function changeStatus(next: InvitationStatus) {
     setNote("");
     startTransition(async () => {
-      await saveInvitation(id, { title, data, customerEmail });
+      const saveRes = await saveInvitation(id, { title, data, customerEmail, slug });
+      if (saveRes?.error) {
+        setNote(saveRes.error);
+        return;
+      }
       const res = await setStatus(id, next);
       if (res?.error) {
         setNote(res.error);
@@ -207,6 +218,29 @@ export function InvitationEditor({
           )}
         </div>
       )}
+
+      {/* Custom invite link (slug) */}
+      <div className="mb-6 rounded-lg border border-gold-soft bg-white px-4 py-3">
+        <label className="mb-1 block text-sm font-medium text-emerald">
+          Invite link
+        </label>
+        <div className="flex flex-wrap items-center gap-1">
+          <span className="text-sm text-foreground/50">
+            {origin}/invite/
+          </span>
+          <input
+            value={slug}
+            onChange={(e) => setSlug(e.target.value)}
+            onBlur={() => setSlug((s) => normalizeSlug(s))}
+            placeholder="anmol-weds-swati"
+            className="min-w-[200px] flex-1 rounded-lg border border-gold-soft bg-background px-3 py-1.5 text-sm outline-none focus:border-gold"
+          />
+        </div>
+        <span className="mt-1 block text-xs text-foreground/50">
+          Choose your own link (letters, numbers and dashes). Must be unique.
+          Remember to Save. Changing it breaks any previously shared link.
+        </span>
+      </div>
 
       {/* Customer access — the email that gets read-only RSVP access */}
       <div className="mb-6 flex flex-wrap items-center gap-3 rounded-lg border border-gold-soft bg-white px-4 py-3">
@@ -704,6 +738,7 @@ function EditForm({
       <TimelineEditor
         events={data.mainEvents}
         onChange={(evs) => set("mainEvents", evs)}
+        onReorder={(from, to) => reorderMainEvents(setData, from, to)}
         fieldStyles={data.fieldStyles}
         onFieldStyle={(key, sv) => setFieldStyle(setData, key, sv)}
       />
@@ -1127,24 +1162,136 @@ function setFieldStyle(
   setData((d) => ({ ...d, fieldStyles: { ...d.fieldStyles, [key]: s } }));
 }
 
+/** Move a timeline event from one position to another, keeping each event's
+ *  index-keyed per-field styles (mainEvents.N.*) attached to it. */
+function reorderMainEvents(
+  setData: React.Dispatch<React.SetStateAction<InvitationData>>,
+  from: number,
+  to: number,
+) {
+  setData((d) => {
+    const evs = [...d.mainEvents];
+    if (
+      from < 0 ||
+      from >= evs.length ||
+      to < 0 ||
+      to >= evs.length ||
+      from === to
+    )
+      return d;
+    const [moved] = evs.splice(from, 1);
+    evs.splice(to, 0, moved);
+    // order[newIndex] = oldIndex
+    const order = Array.from({ length: d.mainEvents.length }, (_, i) => i);
+    const [mo] = order.splice(from, 1);
+    order.splice(to, 0, mo);
+    const oldFs = d.fieldStyles || {};
+    const newFs: NonNullable<InvitationData["fieldStyles"]> = {};
+    for (const [k, val] of Object.entries(oldFs)) {
+      if (!/^mainEvents\.\d+\./.test(k)) newFs[k] = val;
+    }
+    order.forEach((oldIdx, newIdx) => {
+      const prefix = `mainEvents.${oldIdx}.`;
+      for (const [k, val] of Object.entries(oldFs)) {
+        if (k.startsWith(prefix)) {
+          newFs[`mainEvents.${newIdx}.${k.slice(prefix.length)}`] = val;
+        }
+      }
+    });
+    return { ...d, mainEvents: evs, fieldStyles: newFs };
+  });
+}
+
 function TimelineEditor({
   events,
   onChange,
+  onReorder,
   fieldStyles,
   onFieldStyle,
 }: {
   events: TimelineEvent[];
   onChange: (e: TimelineEvent[]) => void;
+  onReorder: (from: number, to: number) => void;
   fieldStyles?: InvitationData["fieldStyles"];
   onFieldStyle: (key: string, s: TextStyle) => void;
 }) {
+  const [expanded, setExpanded] = useState<Set<number>>(new Set());
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const [overIndex, setOverIndex] = useState<number | null>(null);
+
   function update(i: number, patch: Partial<TimelineEvent>) {
     onChange(events.map((e, idx) => (idx === i ? { ...e, ...patch } : e)));
+  }
+  function toggle(i: number) {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(i)) next.delete(i);
+      else next.add(i);
+      return next;
+    });
   }
   return (
     <Group title="Program timeline">
       {events.map((ev, i) => (
-        <div key={i} className="space-y-3 rounded-lg border border-gold-soft/60 p-3">
+        <div
+          key={i}
+          onDragOver={(e) => {
+            if (dragIndex === null) return;
+            e.preventDefault();
+            setOverIndex(i);
+          }}
+          onDrop={(e) => {
+            e.preventDefault();
+            if (dragIndex !== null && dragIndex !== i) onReorder(dragIndex, i);
+            setDragIndex(null);
+            setOverIndex(null);
+          }}
+          className={`space-y-3 rounded-lg border p-3 ${
+            overIndex === i && dragIndex !== null && dragIndex !== i
+              ? "border-gold border-dashed bg-gold/5"
+              : "border-gold-soft/60"
+          } ${dragIndex === i ? "opacity-50" : ""}`}
+        >
+          {/* Header: drag handle + title + collapse toggle */}
+          <div className="flex items-center gap-2">
+            <span
+              draggable
+              onDragStart={(e) => {
+                setDragIndex(i);
+                e.dataTransfer.effectAllowed = "move";
+                e.dataTransfer.setData("text/plain", String(i));
+              }}
+              onDragEnd={() => {
+                setDragIndex(null);
+                setOverIndex(null);
+              }}
+              title="Drag to reorder"
+              className="cursor-grab select-none px-1 text-foreground/40 active:cursor-grabbing"
+              aria-label="Drag to reorder"
+            >
+              ⠿
+            </span>
+            <button
+              type="button"
+              onClick={() => toggle(i)}
+              aria-expanded={expanded.has(i)}
+              className="flex flex-1 items-center justify-between gap-2 text-left"
+            >
+              <span className="truncate text-sm font-semibold text-emerald">
+                {ev.title?.trim() || `Event ${i + 1}`}
+                {(ev.day || ev.date) && (
+                  <span className="ml-2 font-normal text-foreground/45">
+                    {[ev.day, ev.date].filter(Boolean).join(" · ")}
+                  </span>
+                )}
+              </span>
+              <span className="text-[10px] text-foreground/40">
+                {expanded.has(i) ? "▲" : "▼"}
+              </span>
+            </button>
+          </div>
+          {expanded.has(i) && (
+          <div className="space-y-3">
           <div className="grid gap-3 sm:grid-cols-3">
             <StyledField
               label="Day"
@@ -1241,12 +1388,15 @@ function TimelineEditor({
             />
           </div>
           <RemoveBtn onClick={() => onChange(events.filter((_, idx) => idx !== i))} />
+          </div>
+          )}
         </div>
       ))}
       <AddBtn
-        onClick={() =>
-          onChange([...events, { day: "", date: "", time: "", title: "", note: "" }])
-        }
+        onClick={() => {
+          setExpanded((prev) => new Set(prev).add(events.length));
+          onChange([...events, { day: "", date: "", time: "", title: "", note: "" }]);
+        }}
       >
         + Add timeline event
       </AddBtn>

@@ -66,7 +66,7 @@ export default async function EditPage({
 
       <InvitationEditor
         id={invitation.id}
-        slug={invitation.slug}
+        initialSlug={invitation.slug}
         initialTitle={invitation.title}
         initialStatus={invitation.status}
         initialPaid={!!invitation.paid_at}

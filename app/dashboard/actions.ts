@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { defaultInvitationData, slugify } from "@/lib/invitation";
+import { defaultInvitationData, slugify, normalizeSlug } from "@/lib/invitation";
 import type { InvitationData } from "@/lib/types";
 
 async function requireUser() {
@@ -95,25 +95,50 @@ export async function duplicateInvitation(formData: FormData) {
 
 export async function saveInvitation(
   id: string,
-  payload: { title: string; data: InvitationData; customerEmail?: string }
+  payload: {
+    title: string;
+    data: InvitationData;
+    customerEmail?: string;
+    slug?: string;
+  }
 ) {
   const { supabase } = await requireUser();
 
+  const update: Record<string, unknown> = {
+    title: payload.title,
+    data: payload.data,
+    customer_email: payload.customerEmail?.trim() || null,
+    updated_at: new Date().toISOString(),
+  };
+
+  // Optional custom link (slug): normalise, require non-empty, enforce uniqueness.
+  if (payload.slug !== undefined) {
+    const slug = normalizeSlug(payload.slug);
+    if (!slug) {
+      return { error: "The link can't be empty. Use letters, numbers and dashes." };
+    }
+    const { data: clash } = await supabase
+      .from("invitations")
+      .select("id")
+      .eq("slug", slug)
+      .neq("id", id)
+      .maybeSingle();
+    if (clash) {
+      return { error: "That link is already taken — please choose another." };
+    }
+    update.slug = slug;
+  }
+
   const { error } = await supabase
     .from("invitations")
-    .update({
-      title: payload.title,
-      data: payload.data,
-      customer_email: payload.customerEmail?.trim() || null,
-      updated_at: new Date().toISOString(),
-    })
+    .update(update)
     .eq("id", id);
 
   if (error) return { error: error.message };
 
   revalidatePath(`/dashboard/${id}/edit`);
   revalidatePath("/dashboard");
-  return { error: null };
+  return { error: null, slug: update.slug as string | undefined };
 }
 
 export async function setStatus(

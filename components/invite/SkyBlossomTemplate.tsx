@@ -223,11 +223,23 @@ export function SkyBlossomTemplate({
         style={{ backgroundImage: `url("${heroBg}")` }}
       >
         <SkyBlossomFrame className="animate-fade-up w-full max-w-xl">
-          <div className="reveal-seq flex flex-col items-center px-[11%] pb-[34%] pt-[35%] text-center">
+          <div className="reveal-seq flex flex-col items-center px-[11%] pb-[44%] pt-[45%] text-center">
             <p className="mb-2 text-3xl text-[#7fa0c4]">❀</p>
             <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#6f87a5]">
               {t.married}
             </p>
+            {(data.grandparents || "").trim() && (
+              <div className="mb-5">
+                <p className="text-[0.7rem] uppercase tracking-[0.2em] text-[#6f87a5]">
+                  {data.blessingLabel || "With the blessings of grandparents"}
+                </p>
+                <p className="mt-1 font-script text-3xl leading-tight text-[#3f5b78]">
+                  <StyledText s={fs("grandparents")}>
+                    {data.grandparents}
+                  </StyledText>
+                </p>
+              </div>
+            )}
             <h1 className="font-script text-6xl leading-none text-[#3f5b78] sm:text-7xl">
               <StyledText s={fs("groom.name")}>{data.groom.name}</StyledText>
             </h1>
