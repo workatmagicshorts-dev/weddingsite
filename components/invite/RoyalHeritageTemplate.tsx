@@ -320,7 +320,11 @@ export function RoyalHeritageTemplate({
                 <img
                   src={data.ganeshImage}
                   alt="Ganesha"
-                  className="h-20 w-20 object-contain sm:h-24 sm:w-24"
+                  className="object-contain"
+                  style={{
+                    width: `${data.ganeshSize ?? 5}rem`,
+                    height: `${data.ganeshSize ?? 5}rem`,
+                  }}
                 />
               ) : (
                 <p

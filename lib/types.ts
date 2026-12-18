@@ -101,6 +101,8 @@ export interface InvitationData {
   heroSymbol?: "onkar" | "ganesh";
   /** Ganesh option: uploaded Ganesha icon image. When blank, falls back to ॐ. */
   ganeshImage?: string;
+  /** Size (in rem) of the Ganesha icon image on the hero. Default 5. */
+  ganeshSize?: number;
   /** Front-page vertical spacing multiplier between the stacked blocks
    *  (1 = default; <1 tighter, >1 more airy). */
   heroSpacing?: number;

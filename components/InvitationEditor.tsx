@@ -411,6 +411,33 @@ function EditForm({
               Shown at the top of the front page. A transparent PNG works best.
               Leave blank to show ॐ instead.
             </p>
+            {data.ganeshImage && (
+              <Field label="Ganesha icon size">
+                <div className="flex items-center gap-3">
+                  <input
+                    type="range"
+                    min={2}
+                    max={12}
+                    step={0.5}
+                    value={data.ganeshSize ?? 5}
+                    onChange={(e) => set("ganeshSize", Number(e.target.value))}
+                    className="flex-1 accent-emerald"
+                  />
+                  <span className="w-12 text-right text-sm tabular-nums text-foreground/70">
+                    {(data.ganeshSize ?? 5).toFixed(1)}
+                  </span>
+                  {data.ganeshSize != null && data.ganeshSize !== 5 && (
+                    <button
+                      type="button"
+                      onClick={() => set("ganeshSize", 5)}
+                      className="text-xs text-emerald underline"
+                    >
+                      reset
+                    </button>
+                  )}
+                </div>
+              </Field>
+            )}
           </div>
         )}
         <Field label="Line spacing">
