@@ -6,7 +6,7 @@ import { Countdown } from "./Countdown";
 import { ScratchToReveal } from "./ScratchToReveal";
 import { FavouritesCarousel } from "./FavouritesCarousel";
 import { FunctionSlide } from "./FunctionSlide";
-import { StyledText } from "./StyledText";
+import { StyledText, withLineBreaks } from "./StyledText";
 import { HeritageFrame } from "./HeritageFrame";
 import { RsvpForm } from "./RsvpForm";
 import { PageBgLayer, sectionImgStyle } from "./PageBg";
@@ -345,10 +345,10 @@ export function RoyalHeritageTemplate({
 
             {/* Invitation line */}
             <p className="mt-7 font-display text-base italic text-forest/80">
-              {data.inviteLine || t.cordially}
+              {withLineBreaks(data.inviteLine || t.cordially)}
             </p>
             <h2 className="mt-1 font-display text-2xl font-semibold uppercase tracking-[0.12em] text-heritage-gold sm:text-3xl">
-              {data.celebrationTitle || t.celebrations}
+              {withLineBreaks(data.celebrationTitle || t.celebrations)}
             </h2>
             <p className="mt-4 font-display text-lg italic text-forest/70">
               {t.of}
@@ -432,8 +432,8 @@ export function RoyalHeritageTemplate({
       <Section>
         <Heading>{t.venue}</Heading>
         <div className="text-center">
-          <p className="font-script text-4xl text-forest">{data.venue.name}</p>
-          <p className="mt-2 text-forest/70">{data.venue.address}</p>
+          <p className="font-script text-4xl text-forest">{withLineBreaks(data.venue.name)}</p>
+          <p className="mt-2 text-forest/70">{withLineBreaks(data.venue.address)}</p>
           {data.venue.mapsUrl && (
             <a
               href={data.venue.mapsUrl}
@@ -468,8 +468,8 @@ export function RoyalHeritageTemplate({
                 <p className="text-xs uppercase tracking-widest text-sage-deep">
                   {ev.date} · {ev.time}
                 </p>
-                <p className="mt-1 font-script text-3xl text-heritage-gold">{ev.title}</p>
-                <p className="text-sm text-forest/70">{ev.location}</p>
+                <p className="mt-1 font-script text-3xl text-heritage-gold">{withLineBreaks(ev.title)}</p>
+                <p className="text-sm text-forest/70">{withLineBreaks(ev.location)}</p>
               </div>
             ))}
           </div>
@@ -636,9 +636,9 @@ export function RoyalHeritageTemplate({
 function PersonMeta({ person }: { person: InvitationData["groom"] }) {
   return (
     <div className="mt-1 font-display text-base italic text-forest/70">
-      {person.parents && <p>{person.parents}</p>}
-      {person.education && <p>{person.education}</p>}
-      {person.profession && <p>{person.profession}</p>}
+      {person.parents && <p>{withLineBreaks(person.parents)}</p>}
+      {person.education && <p>{withLineBreaks(person.education)}</p>}
+      {person.profession && <p>{withLineBreaks(person.profession)}</p>}
     </div>
   );
 }
@@ -671,7 +671,7 @@ function Heading({ children }: { children: React.ReactNode }) {
 function Paragraph({ children }: { children: React.ReactNode }) {
   return (
     <p className="mx-auto max-w-xl text-center leading-relaxed text-forest/80">
-      {children}
+      {withLineBreaks(children)}
     </p>
   );
 }
@@ -680,7 +680,7 @@ function Card({ title, body }: { title: string; body: string }) {
   return (
     <div className="rounded-2xl border border-heritage-gold/30 bg-cream p-5 text-center">
       <p className="font-script text-3xl text-heritage-gold">{title}</p>
-      <p className="mt-2 text-sm text-forest/80">{body}</p>
+      <p className="mt-2 text-sm text-forest/80">{withLineBreaks(body)}</p>
     </div>
   );
 }

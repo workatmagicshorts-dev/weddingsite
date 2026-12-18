@@ -1,4 +1,24 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
+
+/**
+ * Turns line-break markers inside a plain-text value into real <br/> breaks so
+ * single-line inputs can produce multi-line output. Recognised markers: an
+ * actual newline, the typed token "\n", or the typed token "/n" (surrounding
+ * spaces are absorbed). Non-string children pass through untouched.
+ */
+const BREAK_RE = /\s*(?:\r?\n|\\n|\/n)\s*/;
+
+export function withLineBreaks(children: ReactNode): ReactNode {
+  if (typeof children !== "string") return children;
+  const parts = children.split(BREAK_RE);
+  if (parts.length === 1) return children;
+  return parts.map((p, i) => (
+    <Fragment key={i}>
+      {i > 0 && <br />}
+      {p}
+    </Fragment>
+  ));
+}
 
 export type TextStyle = {
   /** Size step (± integer); each step ≈ 8% relative to the element's base size. */
@@ -51,12 +71,13 @@ export function StyledText({
   s?: TextStyle;
   children: ReactNode;
 }) {
-  if (!s || (!s.size && !s.bold && !s.font && !s.color)) return <>{children}</>;
+  const content = withLineBreaks(children);
+  if (!s || (!s.size && !s.bold && !s.font && !s.color)) return <>{content}</>;
   const style: CSSProperties = {
     fontSize: s.size ? `${(1 + s.size * 0.08).toFixed(3)}em` : undefined,
     fontWeight: s.bold ? 700 : undefined,
     fontFamily: s.font ? FONT_MAP[s.font] : undefined,
     color: s.color || undefined,
   };
-  return <span style={style}>{children}</span>;
+  return <span style={style}>{content}</span>;
 }
