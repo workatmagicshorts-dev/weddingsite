@@ -101,6 +101,9 @@ export interface InvitationData {
   heroSymbol?: "onkar" | "ganesh";
   /** Ganesh option: uploaded Ganesha icon image. When blank, falls back to ॐ. */
   ganeshImage?: string;
+  /** Front-page vertical spacing multiplier between the stacked blocks
+   *  (1 = default; <1 tighter, >1 more airy). */
+  heroSpacing?: number;
   /** Gurbani / shabad couplet shown under the Ik Onkar on the Punjabi Virasat hero.
    *  No default — hidden when blank. */
   shabad?: string;

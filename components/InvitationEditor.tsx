@@ -413,6 +413,35 @@ function EditForm({
             </p>
           </div>
         )}
+        <Field label="Line spacing">
+          <div className="flex items-center gap-3">
+            <input
+              type="range"
+              min={0.5}
+              max={2}
+              step={0.1}
+              value={data.heroSpacing ?? 1}
+              onChange={(e) => set("heroSpacing", Number(e.target.value))}
+              className="flex-1 accent-emerald"
+            />
+            <span className="w-10 text-right text-sm tabular-nums text-foreground/70">
+              {(data.heroSpacing ?? 1).toFixed(1)}×
+            </span>
+            {data.heroSpacing != null && data.heroSpacing !== 1 && (
+              <button
+                type="button"
+                onClick={() => set("heroSpacing", 1)}
+                className="text-xs text-emerald underline"
+              >
+                reset
+              </button>
+            )}
+          </div>
+          <p className="text-xs text-foreground/50">
+            Controls the vertical gaps between the front-page blocks (symbol,
+            blessings, names, etc.).
+          </p>
+        </Field>
         <Field label="Shabad / opening verse (shown under the top symbol — leave blank to hide)">
           <Textarea
             value={data.shabad ?? ""}

@@ -309,7 +309,10 @@ export function RoyalHeritageTemplate({
           />
         )}
         <HeritageFrame className="animate-fade-up z-10 w-full max-w-md">
-          <div className="reveal-seq flex flex-col items-center px-[15%] pb-[27%] pt-[28%] text-center text-forest">
+          <div
+            className="reveal-seq flex flex-col items-center px-[15%] pb-[27%] pt-[28%] text-center text-forest"
+            style={{ "--hs": data.heroSpacing ?? 1 } as React.CSSProperties}
+          >
             {/* Sacred symbol: Ik Onkar (default) or Ganesh */}
             {data.heroSymbol === "ganesh" ? (
               data.ganeshImage ? (
@@ -341,7 +344,8 @@ export function RoyalHeritageTemplate({
             {/* Shabad / Gurbani couplet — shown only when provided */}
             {(data.shabad || "").trim() && (
               <p
-                className="mt-6 whitespace-pre-line font-display text-lg leading-relaxed text-forest"
+                className="whitespace-pre-line font-display text-lg leading-relaxed text-forest"
+                style={{ marginTop: "calc(1.5rem * var(--hs))" }}
                 lang="pa"
               >
                 <StyledText s={fs("shabad")}>{data.shabad}</StyledText>
@@ -351,7 +355,10 @@ export function RoyalHeritageTemplate({
             {/* Blessings of grandparents — shown only when provided */}
             {(data.grandparents || "").trim() && (
               <>
-                <p className="mt-7 font-display text-[0.7rem] uppercase tracking-[0.18em] text-heritage-gold">
+                <p
+                  className="font-display text-[0.7rem] uppercase tracking-[0.18em] text-heritage-gold"
+                  style={{ marginTop: "calc(1.75rem * var(--hs))" }}
+                >
                   {data.blessingLabel || t.blessings}
                 </p>
                 <p className="mt-1 font-script text-3xl leading-tight text-forest">
@@ -363,13 +370,19 @@ export function RoyalHeritageTemplate({
             )}
 
             {/* Invitation line */}
-            <p className="mt-7 font-display text-base italic text-forest/80">
+            <p
+              className="font-display text-base italic text-forest/80"
+              style={{ marginTop: "calc(1.75rem * var(--hs))" }}
+            >
               {withLineBreaks(data.inviteLine || t.cordially)}
             </p>
             <h2 className="mt-1 font-display text-2xl font-semibold uppercase tracking-[0.12em] text-heritage-gold sm:text-3xl">
               {withLineBreaks(data.celebrationTitle || t.celebrations)}
             </h2>
-            <p className="mt-4 font-display text-lg italic text-forest/70">
+            <p
+              className="font-display text-lg italic text-forest/70"
+              style={{ marginTop: "calc(1rem * var(--hs))" }}
+            >
               {t.of}
             </p>
 
@@ -380,7 +393,10 @@ export function RoyalHeritageTemplate({
             <PersonMeta person={data.groom} />
 
             {/* with */}
-            <div className="my-4 flex w-full items-center justify-center gap-3 text-heritage-gold/70">
+            <div
+              className="flex w-full items-center justify-center gap-3 text-heritage-gold/70"
+              style={{ marginTop: "calc(1rem * var(--hs))", marginBottom: "calc(1rem * var(--hs))" }}
+            >
               <span className="h-px w-10 bg-heritage-gold/50" />
               <span className="font-display text-lg italic text-forest/70">
                 {data.withLabel || t.with}
