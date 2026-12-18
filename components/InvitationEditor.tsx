@@ -379,7 +379,27 @@ function EditForm({
       </Group>
 
       <Group title="Front page (Punjabi Virasat / Traditional)">
-        <Field label="Shabad / opening verse (shown under ੴ — leave blank to hide)">
+        <Field label="Top symbol">
+          <div className="flex flex-wrap gap-4">
+            <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
+              <input
+                type="checkbox"
+                checked={(data.heroSymbol ?? "onkar") === "onkar"}
+                onChange={() => set("heroSymbol", "onkar")}
+              />
+              <span className="text-xl" lang="pa">ੴ</span> Ik Onkar
+            </label>
+            <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
+              <input
+                type="checkbox"
+                checked={data.heroSymbol === "ganesh"}
+                onChange={() => set("heroSymbol", "ganesh")}
+              />
+              <span className="text-xl" lang="hi">ॐ</span> Om / Ganesh
+            </label>
+          </div>
+        </Field>
+        <Field label="Shabad / opening verse (shown under the top symbol — leave blank to hide)">
           <Textarea
             value={data.shabad ?? ""}
             onChange={(v) => set("shabad", v)}

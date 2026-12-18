@@ -310,14 +310,24 @@ export function RoyalHeritageTemplate({
         )}
         <HeritageFrame className="animate-fade-up z-10 w-full max-w-md">
           <div className="reveal-seq flex flex-col items-center px-[15%] pb-[27%] pt-[28%] text-center text-forest">
-            {/* Ik Onkar */}
-            <p
-              className="text-4xl font-bold leading-none text-heritage-gold sm:text-5xl"
-              lang="pa"
-              aria-label="Ik Onkar"
-            >
-              ੴ
-            </p>
+            {/* Sacred symbol: Ik Onkar (default) or Om / Ganesh */}
+            {data.heroSymbol === "ganesh" ? (
+              <p
+                className="font-deva text-4xl font-bold leading-none text-heritage-gold sm:text-5xl"
+                lang="hi"
+                aria-label="Om"
+              >
+                ॐ
+              </p>
+            ) : (
+              <p
+                className="text-4xl font-bold leading-none text-heritage-gold sm:text-5xl"
+                lang="pa"
+                aria-label="Ik Onkar"
+              >
+                ੴ
+              </p>
+            )}
 
             {/* Shabad / Gurbani couplet — shown only when provided */}
             {(data.shabad || "").trim() && (

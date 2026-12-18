@@ -96,6 +96,9 @@ export interface InvitationData {
   coverText?: string;
   /** Optional background image for the opening cover (upload or URL). */
   coverImage?: string;
+  /** Which sacred symbol to show at the top of the hero: the Sikh Ik Onkar (ੴ,
+   *  default) or the Hindu Om / Ganesh symbol (ॐ). */
+  heroSymbol?: "onkar" | "ganesh";
   /** Gurbani / shabad couplet shown under the Ik Onkar on the Punjabi Virasat hero.
    *  No default — hidden when blank. */
   shabad?: string;
