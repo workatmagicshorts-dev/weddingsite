@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Inter,
   Cormorant_Garamond,
@@ -77,6 +77,12 @@ export const metadata: Metadata = {
   title: "Create Invitation Webpage Online for All Events | Gathbandhan",
   description:
     "Fill a simple form, get a stunning animated invitation webpage, and share it with your guests instantly.",
+};
+
+// Tell browsers the site is light-only so Samsung Internet / Chrome auto dark-mode
+// don't re-color the invites. Emits <meta name="color-scheme" content="light">.
+export const viewport: Viewport = {
+  colorScheme: "light",
 };
 
 export default function RootLayout({

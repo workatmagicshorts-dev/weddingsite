@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 :root {
+  /* Opt out of browser auto dark-mode (Samsung Internet / Chrome auto-dark)
+     so the invite palette is never algorithmically re-colored. */
+  color-scheme: only light;
   --background: #faf7f2;
   --foreground: #1c1b19;
   --emerald: #0b3d2e;
