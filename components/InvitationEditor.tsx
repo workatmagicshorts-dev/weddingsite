@@ -1322,6 +1322,15 @@ function TimelineEditor({
             />
           </div>
           <StyledField
+            label="Line before title (optional)"
+            placeholder="e.g. The ritual of"
+            value={ev.preTitle ?? ""}
+            onChange={(v) => update(i, { preTitle: v })}
+            styleKey={`mainEvents.${i}.preTitle`}
+            fieldStyles={fieldStyles}
+            onFieldStyle={onFieldStyle}
+          />
+          <StyledField
             label="Title"
             placeholder="Title"
             value={ev.title}

@@ -458,6 +458,7 @@ export function RoyalHeritageTemplate({
         <FunctionSlide
           key={i}
           ev={ev}
+          preTitleStyle={fs(`mainEvents.${i}.preTitle`)}
           titleStyle={fs(`mainEvents.${i}.title`)}
           venueStyle={fs(`mainEvents.${i}.venue`)}
           dayStyle={fs(`mainEvents.${i}.day`)}

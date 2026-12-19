@@ -2,6 +2,13 @@ import type { InvitationData } from "./types";
 
 export const TEMPLATES = [
   {
+    id: "udaipur-royal",
+    name: "Udaipur Royal",
+    tagline: "Cinematic dusk palace — lanterns, gold & teal",
+    description:
+      "Ivory envelope + gold wax-seal cover opening onto a dusk sky with floating lanterns and fireworks, an invite + countdown, arch-topped celebration cards on deep teal, a 'send a wish' lantern release, RSVP and a royal closing.",
+  },
+  {
     id: "sky-blossom",
     name: "Sky Blossom",
     tagline: "Dreamy watercolor sky & blue florals",

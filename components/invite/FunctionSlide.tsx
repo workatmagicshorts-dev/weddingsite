@@ -50,6 +50,7 @@ function ordinal(n: number) {
 export function FunctionSlide({
   ev,
   variant = "heritage",
+  preTitleStyle,
   titleStyle,
   venueStyle,
   dayStyle,
@@ -59,6 +60,7 @@ export function FunctionSlide({
 }: {
   ev: InvitationData["mainEvents"][number];
   variant?: Variant;
+  preTitleStyle?: TextStyle;
   titleStyle?: TextStyle;
   venueStyle?: TextStyle;
   dayStyle?: TextStyle;
@@ -83,6 +85,13 @@ export function FunctionSlide({
         style={ev.cardColor ? { backgroundColor: ev.cardColor } : undefined}
       >
         <div className="reveal-seq px-7 pt-10 text-center">
+          {ev.preTitle && (
+            <p
+              className={`mb-2 font-display text-sm uppercase tracking-[0.2em] ${v.accent}`}
+            >
+              <StyledText s={preTitleStyle}>{ev.preTitle}</StyledText>
+            </p>
+          )}
           <h2
             className={`font-display text-4xl font-semibold uppercase leading-tight tracking-wide ${v.title}`}
           >

@@ -19,6 +19,8 @@ export interface TimelineEvent {
   time: string;
   title: string;
   note: string;
+  /** Optional small line shown above the event name (e.g. "The ritual of"). */
+  preTitle?: string;
   /** Optional venue/location name for this function. */
   venue?: string;
   /** Optional Google Maps link. When set, the venue name on the invite
