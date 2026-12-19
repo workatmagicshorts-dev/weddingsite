@@ -289,8 +289,8 @@ export function RoyalHeritageTemplate({
             </h1>
           </div>
           <div className="animate-bob absolute bottom-6 z-10 flex flex-col items-center text-cream">
-            <span className="text-[10px] uppercase tracking-[0.3em]">{t.scroll}</span>
-            <span className="text-lg">⌄</span>
+            <span className="text-sm uppercase tracking-[0.3em]">{t.scroll}</span>
+            <span className="text-2xl">⌄</span>
           </div>
         </section>
       )}
