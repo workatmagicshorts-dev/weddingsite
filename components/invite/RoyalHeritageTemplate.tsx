@@ -391,7 +391,7 @@ export function RoyalHeritageTemplate({
             </p>
 
             {/* Groom */}
-            <h1 className="mt-2 font-script text-5xl leading-tight text-forest sm:text-6xl">
+            <h1 className="mt-2 w-full font-script text-[2.5rem] leading-tight text-forest [overflow-wrap:anywhere] sm:text-6xl">
               <StyledText s={fs("groom.name")}>{data.groom.name}</StyledText>
             </h1>
             <PersonMeta person={data.groom} />
@@ -409,7 +409,7 @@ export function RoyalHeritageTemplate({
             </div>
 
             {/* Bride */}
-            <h1 className="font-script text-5xl leading-tight text-forest sm:text-6xl">
+            <h1 className="w-full font-script text-[2.5rem] leading-tight text-forest [overflow-wrap:anywhere] sm:text-6xl">
               <StyledText s={fs("bride.name")}>{data.bride.name}</StyledText>
             </h1>
             <PersonMeta person={data.bride} />
