@@ -239,28 +239,30 @@ export function PunjabiShaanTemplate({
       </Section>
 
       {/* ---------- Venue ---------- */}
-      <Section
-        bg="animate-gradient bg-gradient-to-br from-fuchsia to-magenta"
-        tone="light"
-      >
-        <Heading tone="light">{t.venue}</Heading>
-        <div className="text-center">
-          <p className="text-4xl font-extrabold text-festive-cream drop-shadow">
-            {data.venue.name}
-          </p>
-          <p className="mt-2 text-festive-cream/85">{data.venue.address}</p>
-          {data.venue.mapsUrl && (
-            <a
-              href={data.venue.mapsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-5 inline-block rounded-full bg-marigold px-7 py-2.5 text-sm font-bold text-maroon shadow-lg transition hover:brightness-110"
-            >
-              📍 {t.viewMaps}
-            </a>
-          )}
-        </div>
-      </Section>
+      {s.venue !== false && (
+        <Section
+          bg="animate-gradient bg-gradient-to-br from-fuchsia to-magenta"
+          tone="light"
+        >
+          <Heading tone="light">{t.venue}</Heading>
+          <div className="text-center">
+            <p className="text-4xl font-extrabold text-festive-cream drop-shadow">
+              {data.venue.name}
+            </p>
+            <p className="mt-2 text-festive-cream/85">{data.venue.address}</p>
+            {data.venue.mapsUrl && (
+              <a
+                href={data.venue.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 inline-block rounded-full bg-marigold px-7 py-2.5 text-sm font-bold text-maroon shadow-lg transition hover:brightness-110"
+              >
+                📍 {t.viewMaps}
+              </a>
+            )}
+          </div>
+        </Section>
+      )}
 
       {/* ---------- Dress code ---------- */}
       {s.dressCode && (

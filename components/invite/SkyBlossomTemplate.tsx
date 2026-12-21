@@ -312,25 +312,27 @@ export function SkyBlossomTemplate({
       ))}
 
       {/* ---------- Venue ---------- */}
-      <Card>
-        <div className="mx-auto max-w-md rounded-3xl bg-white/60 px-8 py-10 text-center shadow-sm backdrop-blur-sm">
-          <Heading>{t.venue}</Heading>
-          <p className="font-script text-6xl font-semibold leading-tight text-[#3f5b78]">
-            {data.venue.name}
-          </p>
-          <p className="mt-3 text-[#3f5b78]/70">{data.venue.address}</p>
-          {data.venue.mapsUrl && (
-            <a
-              href={data.venue.mapsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-block rounded-full bg-[#3f5b78] px-6 py-2 text-sm text-white hover:brightness-110"
-            >
-              📍 {t.viewMaps}
-            </a>
-          )}
-        </div>
-      </Card>
+      {s.venue !== false && (
+        <Card>
+          <div className="mx-auto max-w-md rounded-3xl bg-white/60 px-8 py-10 text-center shadow-sm backdrop-blur-sm">
+            <Heading>{t.venue}</Heading>
+            <p className="font-script text-6xl font-semibold leading-tight text-[#3f5b78]">
+              {data.venue.name}
+            </p>
+            <p className="mt-3 text-[#3f5b78]/70">{data.venue.address}</p>
+            {data.venue.mapsUrl && (
+              <a
+                href={data.venue.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-block rounded-full bg-[#3f5b78] px-6 py-2 text-sm text-white hover:brightness-110"
+              >
+                📍 {t.viewMaps}
+              </a>
+            )}
+          </div>
+        </Card>
+      )}
 
       {/* ---------- Dress code ---------- */}
       {s.dressCode && (

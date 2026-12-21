@@ -143,6 +143,7 @@ export function defaultInvitationData(): InvitationData {
     sections: {
       scratch: true,
       countdown: true,
+      venue: true,
       dressCode: true,
       preEvents: true,
       transportation: true,

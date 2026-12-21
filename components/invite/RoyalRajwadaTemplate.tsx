@@ -262,23 +262,25 @@ export function RoyalRajwadaTemplate({
       )}
 
       {/* ---------- Venue ---------- */}
-      <section className="bg-[#6d1028] px-6 py-16 text-center">
-        <Heading cls={head} tone="light">
-          {t.venue}
-        </Heading>
-        <p className={`${head} text-4xl text-festive-gold`}>{data.venue.name}</p>
-        <p className="mt-2 text-festive-cream/85">{data.venue.address}</p>
-        {data.venue.mapsUrl && (
-          <a
-            href={data.venue.mapsUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-5 inline-block rounded-full bg-festive-gold px-7 py-2.5 text-sm font-semibold text-[#6d1028] shadow-lg transition hover:brightness-110"
-          >
-            📍 {t.viewMaps}
-          </a>
-        )}
-      </section>
+      {s.venue !== false && (
+        <section className="bg-[#6d1028] px-6 py-16 text-center">
+          <Heading cls={head} tone="light">
+            {t.venue}
+          </Heading>
+          <p className={`${head} text-4xl text-festive-gold`}>{data.venue.name}</p>
+          <p className="mt-2 text-festive-cream/85">{data.venue.address}</p>
+          {data.venue.mapsUrl && (
+            <a
+              href={data.venue.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-5 inline-block rounded-full bg-festive-gold px-7 py-2.5 text-sm font-semibold text-[#6d1028] shadow-lg transition hover:brightness-110"
+            >
+              📍 {t.viewMaps}
+            </a>
+          )}
+        </section>
+      )}
 
       {/* ---------- Dress code ---------- */}
       {s.dressCode && (

@@ -136,6 +136,7 @@ export interface InvitationData {
   sections: {
     scratch: boolean;
     countdown: boolean;
+    venue: boolean;
     dressCode: boolean;
     preEvents: boolean;
     transportation: boolean;

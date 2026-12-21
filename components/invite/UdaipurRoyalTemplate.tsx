@@ -309,7 +309,7 @@ export function UdaipurRoyalTemplate({
         <p className="mt-6 text-sm uppercase tracking-[0.2em] text-[#a67c3d]">
           {fmtLong(data.eventDate)}
         </p>
-        {(data.venue.name || data.venue.address) && (
+        {s.venue !== false && (data.venue.name || data.venue.address) && (
           <p className="mt-1 text-sm uppercase tracking-[0.2em] text-[#5a4a38]/70">
             {[data.venue.name, data.venue.address].filter(Boolean).join(" · ")}
           </p>
@@ -419,24 +419,26 @@ export function UdaipurRoyalTemplate({
       )}
 
       {/* ---------- Venue ---------- */}
-      <section className="px-7 py-16 text-center">
-        <p className="text-xs uppercase tracking-[0.4em] text-[#a67c3d]">
-          {t.venue}
-        </p>
-        <OrnRule />
-        <p className="font-script text-4xl text-[#6d1028]">{data.venue.name}</p>
-        <p className="mt-2 text-[#5a4a38]/80">{data.venue.address}</p>
-        {data.venue.mapsUrl && (
-          <a
-            href={data.venue.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-block rounded-full border border-[#0f5148] px-6 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#0f5148] hover:bg-[#0f5148] hover:text-[#f6efe1]"
-          >
-            📍 {t.viewMaps}
-          </a>
-        )}
-      </section>
+      {s.venue !== false && (
+        <section className="px-7 py-16 text-center">
+          <p className="text-xs uppercase tracking-[0.4em] text-[#a67c3d]">
+            {t.venue}
+          </p>
+          <OrnRule />
+          <p className="font-script text-4xl text-[#6d1028]">{data.venue.name}</p>
+          <p className="mt-2 text-[#5a4a38]/80">{data.venue.address}</p>
+          {data.venue.mapsUrl && (
+            <a
+              href={data.venue.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block rounded-full border border-[#0f5148] px-6 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#0f5148] hover:bg-[#0f5148] hover:text-[#f6efe1]"
+            >
+              📍 {t.viewMaps}
+            </a>
+          )}
+        </section>
+      )}
 
       {/* ---------- Dress code ---------- */}
       {s.dressCode && (data.dressCode.women || data.dressCode.men) && (

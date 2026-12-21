@@ -469,23 +469,25 @@ export function RoyalHeritageTemplate({
       ))}
 
       {/* ---------- Venue ---------- */}
-      <Section>
-        <Heading>{t.venue}</Heading>
-        <div className="text-center">
-          <p className="font-script text-4xl text-forest">{withLineBreaks(data.venue.name)}</p>
-          <p className="mt-2 text-forest/70">{withLineBreaks(data.venue.address)}</p>
-          {data.venue.mapsUrl && (
-            <a
-              href={data.venue.mapsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-block rounded-full border border-heritage-gold/60 px-6 py-2 text-sm text-forest hover:bg-cream-deep"
-            >
-              📍 {t.viewMaps}
-            </a>
-          )}
-        </div>
-      </Section>
+      {s.venue !== false && (
+        <Section>
+          <Heading>{t.venue}</Heading>
+          <div className="text-center">
+            <p className="font-script text-4xl text-forest">{withLineBreaks(data.venue.name)}</p>
+            <p className="mt-2 text-forest/70">{withLineBreaks(data.venue.address)}</p>
+            {data.venue.mapsUrl && (
+              <a
+                href={data.venue.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-block rounded-full border border-heritage-gold/60 px-6 py-2 text-sm text-forest hover:bg-cream-deep"
+              >
+                📍 {t.viewMaps}
+              </a>
+            )}
+          </div>
+        </Section>
+      )}
 
       {/* ---------- Dress code ---------- */}
       {s.dressCode && (
