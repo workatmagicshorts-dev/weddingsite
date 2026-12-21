@@ -535,3 +535,31 @@ body {
   animation: udaipurWishRise 7s ease-in forwards;
   pointer-events: none;
 }
+
+/* --- Venue "tap for directions" affordance (FunctionSlide) --- */
+.venue-ping::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.45;
+  animation: venuePulse 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+@keyframes venuePulse {
+  0%   { transform: scale(0.6); opacity: 0.5; }
+  70%  { transform: scale(2.1); opacity: 0; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+.venue-tap-hint {
+  animation: venueHint 2.4s ease-in-out infinite;
+}
+@keyframes venueHint {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 0.95; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .venue-ping::before,
+  .venue-tap-hint { animation: none; }
+}

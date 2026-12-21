@@ -132,21 +132,56 @@ export function FunctionSlide({
             </p>
           )}
           {ev.venue && (
-            <p className={`mt-3 font-display text-lg ${v.accent}`}>
-              📍{" "}
+            <div className="mt-5 flex flex-col items-center">
               {ev.venueMapUrl ? (
-                <a
-                  href={ev.venueMapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-dotted underline-offset-4 transition-opacity hover:opacity-70"
-                >
-                  <StyledText s={venueStyle}>{ev.venue}</StyledText>
-                </a>
+                <>
+                  <a
+                    href={ev.venueMapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${ev.venue} in Google Maps`}
+                    className={`venue-link group inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5 font-display text-lg shadow-sm transition-all duration-200 hover:scale-[1.04] hover:shadow-md active:scale-95 ${v.accent}`}
+                    style={{ borderColor: "currentColor" }}
+                  >
+                    <span className="venue-ping relative inline-flex h-5 w-5 items-center justify-center">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        className="relative h-[18px] w-[18px]"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                      </svg>
+                    </span>
+                    <StyledText s={venueStyle}>{ev.venue}</StyledText>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      className="h-4 w-4 opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M7 17 17 7M9 7h8v8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </a>
+                  <span
+                    className={`venue-tap-hint mt-2 text-[11px] uppercase tracking-[0.25em] ${v.accent}`}
+                  >
+                    Tap for directions
+                  </span>
+                </>
               ) : (
-                <StyledText s={venueStyle}>{ev.venue}</StyledText>
+                <p className={`font-display text-lg ${v.accent}`}>
+                  <span className="mr-1">📍</span>
+                  <StyledText s={venueStyle}>{ev.venue}</StyledText>
+                </p>
               )}
-            </p>
+            </div>
           )}
         </div>
         {ev.image && (
