@@ -55,16 +55,20 @@ export function Countdown({
         : "text-gold-soft/70";
 
   return (
-    <div className="flex flex-wrap justify-center gap-3 sm:gap-5">
+    <div className="mx-auto grid w-full max-w-sm grid-cols-4 gap-1.5 sm:gap-4">
       {cells.map((c) => (
         <div
           key={c.label}
-          className={`flex min-w-[72px] flex-col items-center rounded-2xl border px-4 py-3 ${cell}`}
+          className={`flex flex-col items-center rounded-xl border px-1 py-2 sm:rounded-2xl sm:px-4 sm:py-3 ${cell}`}
         >
-          <span className={`font-display text-4xl font-semibold tabular-nums ${num}`}>
+          <span
+            className={`font-display text-2xl font-semibold tabular-nums sm:text-4xl ${num}`}
+          >
             {String(c.value).padStart(2, "0")}
           </span>
-          <span className={`mt-1 text-[10px] uppercase tracking-widest ${lbl}`}>
+          <span
+            className={`mt-1 text-[8px] uppercase tracking-wide sm:text-[10px] sm:tracking-widest ${lbl}`}
+          >
             {c.label}
           </span>
         </div>
