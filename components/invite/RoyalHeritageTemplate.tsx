@@ -384,7 +384,7 @@ export function RoyalHeritageTemplate({
               {withLineBreaks(data.celebrationTitle || t.celebrations)}
             </h2>
             <p
-              className="pb-1 font-display text-lg italic leading-relaxed text-forest/70"
+              className="px-4 pb-1 font-display text-lg italic leading-relaxed text-forest/70"
               style={{ marginTop: "calc(1rem * var(--hs))" }}
             >
               {t.of}
