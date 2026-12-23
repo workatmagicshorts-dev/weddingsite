@@ -7,7 +7,7 @@ import { ScratchToReveal } from "./ScratchToReveal";
 import { RsvpForm } from "./RsvpForm";
 import { FavouritesCarousel } from "./FavouritesCarousel";
 import { FunctionSlide } from "./FunctionSlide";
-import { StyledText } from "./StyledText";
+import { StyledText, withLineBreaks } from "./StyledText";
 import { SkyBlossomFrame } from "./SkyBlossomFrame";
 
 const HERO_DEFAULT = "/templates/sky-hero.webp";
@@ -223,7 +223,7 @@ export function SkyBlossomTemplate({
         style={{ backgroundImage: `url("${heroBg}")` }}
       >
         <SkyBlossomFrame className="animate-fade-up w-full max-w-xl">
-          <div className="reveal-seq flex flex-col items-center px-[11%] pb-[44%] pt-[45%] text-center">
+          <div className="reveal-seq flex flex-col items-center px-[15%] pb-[44%] pt-[45%] text-center">
             <p className="mb-2 text-3xl text-[#7fa0c4]">❀</p>
             <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#6f87a5]">
               {t.married}
@@ -240,12 +240,12 @@ export function SkyBlossomTemplate({
                 </p>
               </div>
             )}
-            <h1 className="font-script text-6xl leading-none text-[#3f5b78] sm:text-7xl">
+            <h1 className="w-full font-script text-5xl leading-tight text-[#3f5b78] [overflow-wrap:anywhere] sm:text-6xl">
               <StyledText s={fs("groom.name")}>{data.groom.name}</StyledText>
             </h1>
             <PersonMeta person={data.groom} />
             <p className="my-2 font-script text-5xl text-[#7fa0c4]">&amp;</p>
-            <h1 className="font-script text-6xl leading-none text-[#3f5b78] sm:text-7xl">
+            <h1 className="w-full font-script text-5xl leading-tight text-[#3f5b78] [overflow-wrap:anywhere] sm:text-6xl">
               <StyledText s={fs("bride.name")}>{data.bride.name}</StyledText>
             </h1>
             <PersonMeta person={data.bride} />
@@ -448,9 +448,9 @@ export function SkyBlossomTemplate({
 function PersonMeta({ person }: { person: InvitationData["groom"] }) {
   return (
     <div className="mt-1 font-display text-base italic text-[#3f5b78]/70">
-      {person.parents && <p>{person.parents}</p>}
-      {person.education && <p>{person.education}</p>}
-      {person.profession && <p>{person.profession}</p>}
+      {person.parents && <p>{withLineBreaks(person.parents)}</p>}
+      {person.education && <p>{withLineBreaks(person.education)}</p>}
+      {person.profession && <p>{withLineBreaks(person.profession)}</p>}
     </div>
   );
 }

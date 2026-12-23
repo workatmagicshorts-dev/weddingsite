@@ -7,6 +7,7 @@ import { ScratchToReveal } from "./ScratchToReveal";
 import { RsvpForm } from "./RsvpForm";
 import { MusicToggle } from "./MusicToggle";
 import { PageBgLayer, sectionImgStyle } from "./PageBg";
+import { withLineBreaks } from "./StyledText";
 
 const T = {
   en: {
@@ -370,9 +371,9 @@ export function PunjabiShaanTemplate({
 function PersonMeta({ person }: { person: InvitationData["groom"] }) {
   return (
     <div className="mt-1 text-base font-medium text-festive-cream/85">
-      {person.parents && <p>{person.parents}</p>}
-      {person.education && <p>{person.education}</p>}
-      {person.profession && <p>{person.profession}</p>}
+      {person.parents && <p>{withLineBreaks(person.parents)}</p>}
+      {person.education && <p>{withLineBreaks(person.education)}</p>}
+      {person.profession && <p>{withLineBreaks(person.profession)}</p>}
     </div>
   );
 }

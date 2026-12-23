@@ -7,6 +7,7 @@ import { ScratchToReveal } from "./ScratchToReveal";
 import { RsvpForm } from "./RsvpForm";
 import { MusicToggle } from "./MusicToggle";
 import { PageBgLayer, sectionImgStyle } from "./PageBg";
+import { withLineBreaks } from "./StyledText";
 
 const T = {
   en: {
@@ -184,9 +185,9 @@ export function RoyalRajwadaTemplate({
         <p className="mt-8 text-lg text-[#4a2d12]/80">{t.blessings}</p>
         {(data.groom.parents || data.bride.parents) && (
           <p className={`mt-1 ${head} text-2xl text-[#6d1028]`}>
-            {data.groom.parents}
+            {withLineBreaks(data.groom.parents)}
             {data.groom.parents && data.bride.parents ? "  &  " : ""}
-            {data.bride.parents}
+            {withLineBreaks(data.bride.parents)}
           </p>
         )}
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[#4a2d12]/80">
