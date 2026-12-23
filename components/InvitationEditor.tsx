@@ -365,6 +365,17 @@ function EditForm({
             onChange={(sv) => setFieldStyle(setData, "coverText", sv)}
           />
         </Field>
+        <Field label="Cover sub-text (optional — shown below the main text)">
+          <Input
+            value={data.coverSubtext ?? ""}
+            onChange={(v) => set("coverSubtext", v)}
+            placeholder="e.g. names, date, or a short line"
+          />
+          <TextStyleControls
+            value={data.fieldStyles?.coverSubtext}
+            onChange={(sv) => setFieldStyle(setData, "coverSubtext", sv)}
+          />
+        </Field>
         <UploadField
           kind="image"
           label="Cover background image (optional — leave blank for the default design)"

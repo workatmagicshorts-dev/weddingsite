@@ -215,6 +215,11 @@ export function RoyalHeritageTemplate({
             <span className="mt-3 rounded-full bg-maroon px-7 py-2.5 text-xs font-semibold uppercase tracking-[0.3em] text-cream shadow-md">
               <StyledText s={fs("coverText")}>{data.coverText || t.tap}</StyledText>
             </span>
+            {(data.coverSubtext || "").trim() && (
+              <p className="mt-3 font-script text-2xl leading-tight text-maroon">
+                <StyledText s={fs("coverSubtext")}>{data.coverSubtext}</StyledText>
+              </p>
+            )}
           </div>
         </button>
       )}
@@ -246,6 +251,11 @@ export function RoyalHeritageTemplate({
             <p className="my-3 font-display text-2xl uppercase tracking-[0.35em] text-forest">
               <StyledText s={fs("coverText")}>{data.coverText || t.tap}</StyledText>
             </p>
+            {(data.coverSubtext || "").trim() && (
+              <p className="mb-3 font-script text-2xl leading-tight text-maroon">
+                <StyledText s={fs("coverSubtext")}>{data.coverSubtext}</StyledText>
+              </p>
+            )}
             <Divider />
             <LeafSpray className="mt-4 h-10 rotate-180 text-heritage-gold" />
           </div>

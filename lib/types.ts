@@ -96,6 +96,8 @@ export interface InvitationData {
   showcaseImage?: string;
   /** Text on the opening cover ("Tap to Open"). */
   coverText?: string;
+  /** Optional second line shown on the opening cover, below coverText. Hidden when blank. */
+  coverSubtext?: string;
   /** Optional background image for the opening cover (upload or URL). */
   coverImage?: string;
   /** Which sacred symbol to show at the top of the hero: the Sikh Ik Onkar (ੴ,
