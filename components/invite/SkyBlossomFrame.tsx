@@ -125,10 +125,10 @@ export function SkyBlossomFrame({
         <use href="#sb-cluster" transform="translate(200 600) scale(1 -1)" />
         <use href="#sb-bloom" transform="translate(10 310) scale(.9)" />
         <use href="#sb-bloom" transform="translate(390 310) scale(.9)" />
-        <use href="#sb-spray" transform="translate(58 150) scale(1 -1)" />
-        <use href="#sb-spray" transform="translate(342 150) scale(-1 -1)" />
-        <use href="#sb-spray" transform="translate(58 470)" />
-        <use href="#sb-spray" transform="translate(342 470) scale(-1 1)" />
+        <use href="#sb-spray" transform="translate(30 150) scale(0.6 -0.6)" />
+        <use href="#sb-spray" transform="translate(370 150) scale(-0.6 -0.6)" />
+        <use href="#sb-spray" transform="translate(30 470) scale(0.6 0.6)" />
+        <use href="#sb-spray" transform="translate(370 470) scale(-0.6 0.6)" />
       </svg>
 
       <div className="relative">{children}</div>
