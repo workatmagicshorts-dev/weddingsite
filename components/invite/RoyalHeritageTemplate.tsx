@@ -305,6 +305,20 @@ export function RoyalHeritageTemplate({
         </section>
       )}
 
+      {/* ---------- Pre-couple image (Traditional only, optional) ---------- */}
+      {data.template === "punjabi-traditional" && data.preCoupleImage && (
+        <section className="px-5 py-12">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={data.preCoupleImage}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="mx-auto w-full max-w-md rounded-[28px] object-cover shadow-lg"
+          />
+        </section>
+      )}
+
       {/* ---------- Hero (framed invitation card) ---------- */}
       <section
         className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-10 text-center"

@@ -94,6 +94,9 @@ export interface InvitationData {
   /** Punjabi Traditional only: optional full-width image shown just before the
    *  RSVP + footer sections (no text, like a function photo). Hidden when blank. */
   showcaseImage?: string;
+  /** Punjabi Traditional only: optional full-width image shown just before the
+   *  couple / parent hero section (no text). Hidden when blank. */
+  preCoupleImage?: string;
   /** Text on the opening cover ("Tap to Open"). */
   coverText?: string;
   /** Optional second line shown on the opening cover, below coverText. Hidden when blank. */

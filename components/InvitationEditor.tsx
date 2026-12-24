@@ -392,6 +392,19 @@ function EditForm({
       icon: "💍",
       content: (
     <>
+      {data.template === "punjabi-traditional" && (
+        <Group title="Image before the couple page (optional)">
+          <UploadField
+            kind="image"
+            label="Image shown just before the couple & parent page"
+            value={data.preCoupleImage ?? ""}
+            onChange={(v) => set("preCoupleImage", v)}
+          />
+          <p className="text-xs text-foreground/50">
+            A full-width photo with no text. Leave blank to hide it.
+          </p>
+        </Group>
+      )}
       <Group title="Headline">
         <Field label="Heading">
           <Input value={data.heading} onChange={(v) => set("heading", v)} />
