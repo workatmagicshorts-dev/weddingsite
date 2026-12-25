@@ -596,8 +596,19 @@ function EditForm({
             onChange={(v) => set("preCoupleImage", v)}
           />
           <p className="text-xs text-foreground/50">
-            A full-width photo with no text. Leave blank to hide it.
+            A full-width photo. Leave blank to hide it.
           </p>
+          <Field label="Text below the image (optional)">
+            <Textarea
+              value={data.preCoupleImageText ?? ""}
+              onChange={(v) => set("preCoupleImageText", v)}
+              placeholder="A short line or message to show under the image"
+            />
+            <TextStyleControls
+              value={data.fieldStyles?.preCoupleImageText}
+              onChange={(sv) => setFieldStyle(setData, "preCoupleImageText", sv)}
+            />
+          </Field>
         </Group>
       )}
       <Group title="Headline">

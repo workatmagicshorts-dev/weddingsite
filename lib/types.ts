@@ -127,6 +127,8 @@ export interface InvitationData {
   /** Punjabi Traditional only: optional full-width image shown just before the
    *  couple / parent hero section (no text). Hidden when blank. */
   preCoupleImage?: string;
+  /** Punjabi Traditional only: optional text/caption shown below preCoupleImage. */
+  preCoupleImageText?: string;
   /** Text on the opening cover ("Tap to Open"). */
   coverText?: string;
   /** Optional second line shown on the opening cover, below coverText. Hidden when blank. */

@@ -316,6 +316,13 @@ export function RoyalHeritageTemplate({
             decoding="async"
             className="mx-auto w-full max-w-md rounded-[28px] object-cover shadow-lg"
           />
+          {(data.preCoupleImageText || "").trim() && (
+            <p className="mx-auto mt-6 max-w-2xl text-center font-display text-2xl leading-relaxed text-forest/90">
+              <StyledText s={fs("preCoupleImageText")}>
+                {withLineBreaks(data.preCoupleImageText)}
+              </StyledText>
+            </p>
+          )}
         </section>
       )}
 
