@@ -39,6 +39,33 @@ export interface PreEvent {
   location: string;
 }
 
+/** One step of the Fundo Template's playful "guest-list test" quiz. */
+export interface QuizQuestion {
+  /** The question shown to the guest. */
+  question: string;
+  /** Answer choices (2–4). */
+  options: string[];
+  /** Index (into options) of the "right" answer that lets the guest advance. */
+  correct: number;
+  /** Optional witty rejection line shown when a wrong option is picked. One per
+   *  option (aligned by index); blank entries fall back to a generic line. */
+  rejects?: string[];
+}
+
+/** Fundo Template only: the editable intro gate + quiz + pass screen copy. */
+export interface FundoQuiz {
+  /** Big serif line on the opening gate, e.g. "Want to come to our wedding?". */
+  introLine?: string;
+  /** Questions the guest must pass before the invite is revealed. */
+  questions?: QuizQuestion[];
+  /** Pass-screen serif title, e.g. "You passed!". */
+  passTitle?: string;
+  /** Pass-screen script line, e.g. "You're officially invited.". */
+  passScript?: string;
+  /** Pass-screen body message. */
+  passMessage?: string;
+}
+
 /** The full editable content of an invitation, stored as JSONB. */
 export interface InvitationData {
   template: string;
@@ -106,6 +133,13 @@ export interface InvitationData {
   coverSubtext?: string;
   /** Optional background image for the opening cover (upload or URL). */
   coverImage?: string;
+  /** Fundo Template only: short italic tagline under the couple names on the
+   *  hero (e.g. "Two people. A little plot twist. And one very big celebration."). */
+  fundoTagline?: string;
+  /** Fundo Template only: optional monogram image shown atop the hero + footer. */
+  fundoMonogram?: string;
+  /** Fundo Template only: the editable intro gate + guest-list quiz. */
+  fundoQuiz?: FundoQuiz;
   /** Which sacred symbol to show at the top of the hero: the Sikh Ik Onkar (ੴ,
    *  default) or a Ganesh symbol. */
   heroSymbol?: "onkar" | "ganesh";

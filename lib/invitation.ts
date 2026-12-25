@@ -2,6 +2,13 @@ import type { InvitationData } from "./types";
 
 export const TEMPLATES = [
   {
+    id: "fundo",
+    name: "Fundo Template",
+    tagline: "Playful modern — navy, cream & maroon with a guest-list quiz",
+    description:
+      "A cheeky 'answer-to-enter' experience: a yes/no gate, a quick guest-list quiz with witty retries, a 'you passed' reveal, then a clean editorial invite — letter-spaced names, expandable event cards with copy/calendar, a countdown, an arch-framed venue and RSVP.",
+  },
+  {
     id: "udaipur-royal",
     name: "Udaipur Royal",
     tagline: "Cinematic dusk palace — lanterns, gold & teal",
@@ -140,6 +147,48 @@ export function defaultInvitationData(): InvitationData {
     introVideo: "",
     backgrounds: { hero: "", body: "", footer: "" },
     fieldStyles: {},
+    fundoTagline:
+      "Two hearts, one big party — and you're invited to every bit of it.",
+    fundoMonogram: "",
+    fundoQuiz: {
+      introLine: "Want to come to our wedding?",
+      passTitle: "You passed!",
+      passScript: "You're officially invited.",
+      passMessage:
+        "Clearly you have the right priorities. We've saved you a seat.",
+      questions: [
+        {
+          question: "What are you bringing to the dance floor?",
+          options: ["My best moves.", "An empty stomach.", "A long list of excuses."],
+          correct: 0,
+          rejects: [
+            "",
+            "The food's covered — bring the energy instead!",
+            "No excuses allowed at this wedding.",
+          ],
+        },
+        {
+          question: "The celebrations start early. Your status?",
+          options: ["Awake, dressed, ready.", "Five more minutes…", "Is there a later slot?"],
+          correct: 0,
+          rejects: [
+            "",
+            "The band won't wait — set an alarm!",
+            "There's only one slot, and it's the fun one.",
+          ],
+        },
+        {
+          question: "How will you celebrate the couple?",
+          options: ["Loudly, with my whole heart.", "From the snack table.", "By sneaking out early."],
+          correct: 0,
+          rejects: [
+            "",
+            "Snacks are great, but we want you on the floor!",
+            "Leaving early? On our big day? Try again.",
+          ],
+        },
+      ],
+    },
     sections: {
       scratch: true,
       countdown: true,

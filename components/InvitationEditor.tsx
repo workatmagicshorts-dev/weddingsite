@@ -13,6 +13,8 @@ import type {
   PreEvent,
   Rsvp,
   TimelineEvent,
+  QuizQuestion,
+  FundoQuiz,
 } from "@/lib/types";
 
 type Tab = "edit" | "preview" | "inbox";
@@ -304,6 +306,64 @@ function EditForm({
 }) {
   const [section, setSection] = useState("template");
 
+  // ---- Fundo Template quiz editing ----
+  function setQuizField<K extends keyof FundoQuiz>(key: K, value: FundoQuiz[K]) {
+    setData((d) => ({ ...d, fundoQuiz: { ...(d.fundoQuiz ?? {}), [key]: value } }));
+  }
+  function setQuestions(fn: (qs: QuizQuestion[]) => QuizQuestion[]) {
+    setData((d) => {
+      const quiz = d.fundoQuiz ?? {};
+      return { ...d, fundoQuiz: { ...quiz, questions: fn(quiz.questions ?? []) } };
+    });
+  }
+  const updateQuestion = (qi: number, patch: Partial<QuizQuestion>) =>
+    setQuestions((qs) => qs.map((q, i) => (i === qi ? { ...q, ...patch } : q)));
+  const updateOption = (qi: number, oi: number, v: string) =>
+    setQuestions((qs) =>
+      qs.map((q, i) =>
+        i === qi
+          ? { ...q, options: q.options.map((o, j) => (j === oi ? v : o)) }
+          : q,
+      ),
+    );
+  const updateReject = (qi: number, oi: number, v: string) =>
+    setQuestions((qs) =>
+      qs.map((q, i) => {
+        if (i !== qi) return q;
+        const rejects = [...(q.rejects ?? [])];
+        while (rejects.length < q.options.length) rejects.push("");
+        rejects[oi] = v;
+        return { ...q, rejects };
+      }),
+    );
+  const addOption = (qi: number) =>
+    setQuestions((qs) =>
+      qs.map((q, i) =>
+        i === qi
+          ? { ...q, options: [...q.options, ""], rejects: [...(q.rejects ?? []), ""] }
+          : q,
+      ),
+    );
+  const removeOption = (qi: number, oi: number) =>
+    setQuestions((qs) =>
+      qs.map((q, i) => {
+        if (i !== qi) return q;
+        const options = q.options.filter((_, j) => j !== oi);
+        const rejects = (q.rejects ?? []).filter((_, j) => j !== oi);
+        let correct = q.correct;
+        if (correct === oi) correct = 0;
+        else if (correct > oi) correct -= 1;
+        return { ...q, options, rejects, correct };
+      }),
+    );
+  const addQuestion = () =>
+    setQuestions((qs) => [
+      ...qs,
+      { question: "", options: ["", ""], correct: 0, rejects: ["", ""] },
+    ]);
+  const removeQuestion = (qi: number) =>
+    setQuestions((qs) => qs.filter((_, i) => i !== qi));
+
   const sections: { id: string; label: string; icon: string; content: React.ReactNode }[] = [
     {
       id: "template",
@@ -383,6 +443,141 @@ function EditForm({
           onChange={(v) => set("coverImage", v)}
         />
       </Group>
+
+      {data.template === "fundo" && (
+        <>
+          <Group title="Fundo — hero & reveal">
+            <Field label="Couple tagline (italic line under the names)">
+              <Textarea
+                value={data.fundoTagline ?? ""}
+                onChange={(v) => set("fundoTagline", v)}
+              />
+            </Field>
+            <UploadField
+              kind="image"
+              label="Monogram image (optional — shown on the hero & footer)"
+              value={data.fundoMonogram ?? ""}
+              onChange={(v) => set("fundoMonogram", v)}
+            />
+            <Field label="Opening question (on the intro gate)">
+              <Input
+                value={data.fundoQuiz?.introLine ?? ""}
+                onChange={(v) => setQuizField("introLine", v)}
+                placeholder="Want to come to our wedding?"
+              />
+            </Field>
+            <Field label="'You passed' title">
+              <Input
+                value={data.fundoQuiz?.passTitle ?? ""}
+                onChange={(v) => setQuizField("passTitle", v)}
+                placeholder="You passed!"
+              />
+            </Field>
+            <Field label="'You passed' script line">
+              <Input
+                value={data.fundoQuiz?.passScript ?? ""}
+                onChange={(v) => setQuizField("passScript", v)}
+                placeholder="You're officially invited."
+              />
+            </Field>
+            <Field label="'You passed' message">
+              <Textarea
+                value={data.fundoQuiz?.passMessage ?? ""}
+                onChange={(v) => setQuizField("passMessage", v)}
+              />
+            </Field>
+          </Group>
+
+          <Group title="Fundo — guest-list quiz">
+            <p className="-mt-2 text-xs text-foreground/50">
+              Guests pick the right answer to advance. Use the ● to mark the
+              correct option; the witty line under each wrong option shows when a
+              guest picks it. Leave the quiz empty to skip straight to the invite.
+            </p>
+            {(data.fundoQuiz?.questions ?? []).map((q, qi) => (
+              <div
+                key={qi}
+                className="space-y-3 rounded-lg border border-gold/30 bg-cream/40 p-3"
+              >
+                <Field label={`Question ${qi + 1}`}>
+                  <Input
+                    value={q.question}
+                    onChange={(v) => updateQuestion(qi, { question: v })}
+                    placeholder="e.g. What are you bringing to the dance floor?"
+                  />
+                </Field>
+                {q.options.map((opt, oi) => (
+                  <div key={oi} className="flex items-start gap-2">
+                    <label
+                      className="mt-2.5 flex shrink-0 items-center"
+                      title="Mark as the correct answer"
+                    >
+                      <input
+                        type="radio"
+                        name={`fundo-correct-${qi}`}
+                        checked={q.correct === oi}
+                        onChange={() => updateQuestion(qi, { correct: oi })}
+                        className="h-4 w-4 accent-gold"
+                      />
+                    </label>
+                    <div className="flex-1 space-y-1">
+                      <Input
+                        value={opt}
+                        onChange={(v) => updateOption(qi, oi, v)}
+                        placeholder={`Option ${oi + 1}`}
+                      />
+                      {q.correct !== oi && (
+                        <Input
+                          value={q.rejects?.[oi] ?? ""}
+                          onChange={(v) => updateReject(qi, oi, v)}
+                          placeholder="Reply shown if this (wrong) answer is picked"
+                        />
+                      )}
+                    </div>
+                    {q.options.length > 2 && (
+                      <button
+                        type="button"
+                        onClick={() => removeOption(qi, oi)}
+                        className="mt-1.5 shrink-0 rounded px-2 py-1 text-xs text-maroon hover:bg-maroon/10"
+                        aria-label="Remove option"
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
+                ))}
+                <div className="flex items-center justify-between">
+                  {q.options.length < 4 ? (
+                    <button
+                      type="button"
+                      onClick={() => addOption(qi)}
+                      className="text-xs font-medium text-emerald hover:underline"
+                    >
+                      + Add option
+                    </button>
+                  ) : (
+                    <span />
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => removeQuestion(qi)}
+                    className="text-xs font-medium text-maroon hover:underline"
+                  >
+                    Remove question
+                  </button>
+                </div>
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={addQuestion}
+              className="rounded-md border border-gold/40 px-3 py-2 text-sm font-medium text-emerald hover:bg-gold/10"
+            >
+              + Add question
+            </button>
+          </Group>
+        </>
+      )}
     </>
       ),
     },

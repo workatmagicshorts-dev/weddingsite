@@ -8,6 +8,7 @@ import { RoyalRajwadaTemplate } from "./RoyalRajwadaTemplate";
 import { BlushRosaTemplate } from "./BlushRosaTemplate";
 import { SkyBlossomTemplate } from "./SkyBlossomTemplate";
 import { UdaipurRoyalTemplate } from "./UdaipurRoyalTemplate";
+import { FundoTemplate } from "./FundoTemplate";
 import { InviteStage } from "./InviteStage";
 import { PreviewContext } from "./PreviewContext";
 import { PreviewWatermark } from "./PreviewWatermark";
@@ -43,6 +44,8 @@ export function TemplateRenderer({
         return <SkyBlossomTemplate {...props} />;
       case "udaipur-royal":
         return <UdaipurRoyalTemplate {...props} />;
+      case "fundo":
+        return <FundoTemplate {...props} />;
       case "punjabi-virasat":
       // Punjabi Traditional shares the Punjabi Virasat design.
       case "punjabi-traditional":
@@ -60,6 +63,7 @@ export function TemplateRenderer({
     "punjabi-virasat",
     "punjabi-traditional",
     "royal-heritage",
+    "fundo",
   ].includes(data.template);
   const staged = stage ? (
     <InviteStage compact={compact}>{template}</InviteStage>

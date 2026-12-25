@@ -10,6 +10,8 @@ import {
   Dancing_Script,
   Montserrat,
   Lora,
+  Sacramento,
+  Lato,
 } from "next/font/google";
 import "./globals.css";
 
@@ -73,6 +75,18 @@ const lora = Lora({
   weight: ["400", "500", "600", "700"],
 });
 
+const sacramento = Sacramento({
+  variable: "--font-sacramento",
+  subsets: ["latin"],
+  weight: ["400"],
+});
+
+const lato = Lato({
+  variable: "--font-lato",
+  subsets: ["latin"],
+  weight: ["300", "400", "700"],
+});
+
 export const metadata: Metadata = {
   title: "Create Invitation Webpage Online for All Events | Gathbandhan",
   description:
@@ -93,7 +107,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${cormorant.variable} ${pinyon.variable} ${baloo.variable} ${tiro.variable} ${playfair.variable} ${greatVibes.variable} ${dancing.variable} ${montserrat.variable} ${lora.variable} h-full antialiased`}
+      className={`${inter.variable} ${cormorant.variable} ${pinyon.variable} ${baloo.variable} ${tiro.variable} ${playfair.variable} ${greatVibes.variable} ${dancing.variable} ${montserrat.variable} ${lora.variable} ${sacramento.variable} ${lato.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

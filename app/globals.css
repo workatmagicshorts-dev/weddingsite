@@ -563,3 +563,9 @@ body {
   .venue-ping::before,
   .venue-tap-hint { animation: none; }
 }
+
+/* Fundo Template — animated music-toggle equalizer bars. */
+@keyframes fundoBar {
+  0%, 100% { height: 4px; }
+  50% { height: 11px; }
+}
