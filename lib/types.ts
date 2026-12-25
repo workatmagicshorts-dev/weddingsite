@@ -91,6 +91,9 @@ export interface InvitationData {
   /** Custom RSVP section heading + intro message (fall back to defaults). */
   rsvpHeading?: string;
   rsvpIntro?: string;
+  /** When true, hide the yes/no RSVP form but keep the RSVP heading + intro
+   *  (e.g. to show host contact details instead). */
+  hideRsvpForm?: boolean;
   /** Punjabi Traditional only: optional full-width image shown just before the
    *  RSVP + footer sections (no text, like a function photo). Hidden when blank. */
   showcaseImage?: string;

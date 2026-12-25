@@ -849,9 +849,28 @@ function EditForm({
             onChange={(sv) => setFieldStyle(setData, "rsvpIntro", sv)}
           />
         </Field>
+        {data.template === "punjabi-traditional" && (
+          <label className="flex items-center gap-2 text-sm font-medium text-emerald">
+            <input
+              type="checkbox"
+              checked={!!data.hideRsvpForm}
+              onChange={(e) => set("hideRsvpForm", e.target.checked)}
+              className="h-4 w-4 accent-gold"
+            />
+            Hide the yes/no RSVP form (keep just the heading & message)
+          </label>
+        )}
         <p className="text-xs text-foreground/50">
-          Shown above the RSVP form. Turn the RSVP form on/off in the{" "}
+          Shown above the RSVP form. Turn the whole RSVP section on/off in the{" "}
           <strong>Sections</strong> group below.
+          {data.template === "punjabi-traditional" && (
+            <>
+              {" "}
+              Tick the box above to hide only the yes/no form and show just your
+              heading &amp; message — handy for listing a host&apos;s name and
+              number instead.
+            </>
+          )}
         </p>
       </Group>
 

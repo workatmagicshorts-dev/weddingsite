@@ -595,9 +595,11 @@ export function RoyalHeritageTemplate({
               {data.rsvpIntro || t.rsvpTapOne}
             </StyledText>
           </p>
-          <div className="mx-auto max-w-md">
-            <RsvpForm invitationId={invitationId} interactive={interactive} variant="light" />
-          </div>
+          {!data.hideRsvpForm && (
+            <div className="mx-auto max-w-md">
+              <RsvpForm invitationId={invitationId} interactive={interactive} variant="light" />
+            </div>
+          )}
         </Section>
       )}
 
