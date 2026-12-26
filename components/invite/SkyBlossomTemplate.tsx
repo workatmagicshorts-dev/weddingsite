@@ -240,12 +240,12 @@ export function SkyBlossomTemplate({
                 </p>
               </div>
             )}
-            <h1 className="w-full font-script text-5xl leading-tight text-[#3f5b78] [overflow-wrap:anywhere] sm:text-6xl">
+            <h1 className="w-full font-script text-4xl leading-tight text-[#3f5b78] [overflow-wrap:anywhere] sm:text-5xl">
               <StyledText s={fs("groom.name")}>{data.groom.name}</StyledText>
             </h1>
             <PersonMeta person={data.groom} />
-            <p className="my-2 font-script text-5xl text-[#7fa0c4]">&amp;</p>
-            <h1 className="w-full font-script text-5xl leading-tight text-[#3f5b78] [overflow-wrap:anywhere] sm:text-6xl">
+            <p className="my-2 font-script text-4xl text-[#7fa0c4]">&amp;</p>
+            <h1 className="w-full font-script text-4xl leading-tight text-[#3f5b78] [overflow-wrap:anywhere] sm:text-5xl">
               <StyledText s={fs("bride.name")}>{data.bride.name}</StyledText>
             </h1>
             <PersonMeta person={data.bride} />
