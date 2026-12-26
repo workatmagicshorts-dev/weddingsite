@@ -121,6 +121,9 @@ export interface InvitationData {
   /** When true, hide the yes/no RSVP form but keep the RSVP heading + intro
    *  (e.g. to show host contact details instead). */
   hideRsvpForm?: boolean;
+  /** Punjabi Traditional only: when true, the bride's name/details lead the
+   *  couple displays instead of the groom's. Default (false) = groom first. */
+  brideFirst?: boolean;
   /** Punjabi Traditional only: optional full-width image shown just before the
    *  RSVP + footer sections (no text, like a function photo). Hidden when blank. */
   showcaseImage?: string;

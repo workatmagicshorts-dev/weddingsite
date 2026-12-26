@@ -626,6 +626,32 @@ function EditForm({
       </Group>
 
       <Group title="Couple">
+        {data.template === "punjabi-traditional" && (
+          <Field label="Who comes first on the invite?">
+            <div className="flex flex-wrap gap-4">
+              <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
+                <input
+                  type="radio"
+                  name="brideFirst"
+                  checked={!data.brideFirst}
+                  onChange={() => set("brideFirst", false)}
+                  className="h-4 w-4 accent-gold"
+                />
+                Groom first
+              </label>
+              <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
+                <input
+                  type="radio"
+                  name="brideFirst"
+                  checked={!!data.brideFirst}
+                  onChange={() => set("brideFirst", true)}
+                  className="h-4 w-4 accent-gold"
+                />
+                Bride first
+              </label>
+            </div>
+          </Field>
+        )}
         <PersonFields
           label="Groom"
           person={data.groom}

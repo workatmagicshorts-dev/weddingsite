@@ -125,6 +125,11 @@ export function RoyalHeritageTemplate({
   const when = fmt(data.eventDate);
   const s = data.sections;
   const fs = (k: string) => data.fieldStyles?.[k];
+  // Which partner's name/details lead. Default: groom first.
+  const first = data.brideFirst ? data.bride : data.groom;
+  const second = data.brideFirst ? data.groom : data.bride;
+  const firstKey = data.brideFirst ? "bride.name" : "groom.name";
+  const secondKey = data.brideFirst ? "groom.name" : "bride.name";
   const music = data.backgroundMusic;
   // Punjabi Traditional can open two ways: the curtain reveal (default) or an
   // intro video. The checkbox (openWithVideo) picks one — never both.
@@ -206,7 +211,7 @@ export function RoyalHeritageTemplate({
         >
           <div className="animate-breathe relative mx-6 flex w-72 max-w-[82vw] flex-col items-center rounded-2xl bg-cream/95 px-8 py-6 text-center shadow-2xl ring-1 ring-heritage-gold/30 backdrop-blur-sm">
             <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-maroon/80">
-              {data.groom.name} &amp; {data.bride.name}
+              {first.name} &amp; {second.name}
             </p>
             <p className="mt-1 font-script text-4xl leading-tight text-maroon">
               You&apos;re Invited
@@ -289,13 +294,13 @@ export function RoyalHeritageTemplate({
               {t.married}
             </p>
             <h1 className="font-display text-5xl leading-none sm:text-6xl">
-              <StyledText s={fs("groom.name")}>{data.groom.name}</StyledText>
+              <StyledText s={fs(firstKey)}>{first.name}</StyledText>
             </h1>
             <p className="my-1 font-display text-3xl text-heritage-gold">
               {t.with}
             </p>
             <h1 className="font-display text-5xl leading-none sm:text-6xl">
-              <StyledText s={fs("bride.name")}>{data.bride.name}</StyledText>
+              <StyledText s={fs(secondKey)}>{second.name}</StyledText>
             </h1>
           </div>
           <div className="animate-bob absolute bottom-6 z-10 flex flex-col items-center text-cream">
@@ -421,11 +426,11 @@ export function RoyalHeritageTemplate({
               {t.of}
             </p>
 
-            {/* Groom */}
+            {/* First partner */}
             <h1 className="mt-2 w-full font-script text-[2.5rem] leading-tight text-forest [overflow-wrap:anywhere] sm:text-6xl">
-              <StyledText s={fs("groom.name")}>{data.groom.name}</StyledText>
+              <StyledText s={fs(firstKey)}>{first.name}</StyledText>
             </h1>
-            <PersonMeta person={data.groom} />
+            <PersonMeta person={first} />
 
             {/* with */}
             <div
@@ -439,11 +444,11 @@ export function RoyalHeritageTemplate({
               <span className="h-px w-10 bg-heritage-gold/50" />
             </div>
 
-            {/* Bride */}
+            {/* Second partner */}
             <h1 className="w-full font-script text-[2.5rem] leading-tight text-forest [overflow-wrap:anywhere] sm:text-6xl">
-              <StyledText s={fs("bride.name")}>{data.bride.name}</StyledText>
+              <StyledText s={fs(secondKey)}>{second.name}</StyledText>
             </h1>
-            <PersonMeta person={data.bride} />
+            <PersonMeta person={second} />
           </div>
         </HeritageFrame>
       </section>
@@ -663,11 +668,11 @@ export function RoyalHeritageTemplate({
                 </p>
               )}
               <p className="mt-8 font-script text-6xl leading-tight text-cream">
-                <StyledText s={fs("groom.name")}>{data.groom.name}</StyledText>
+                <StyledText s={fs(firstKey)}>{first.name}</StyledText>
               </p>
               <p className="my-1 font-script text-3xl text-heritage-gold">&amp;</p>
               <p className="font-script text-6xl leading-tight text-cream">
-                <StyledText s={fs("bride.name")}>{data.bride.name}</StyledText>
+                <StyledText s={fs(secondKey)}>{second.name}</StyledText>
               </p>
               {!data.footerHideDate && dottedDate(data.eventDate) && (
                 <p className="mt-6 text-xl tracking-[0.35em] text-heritage-gold">
