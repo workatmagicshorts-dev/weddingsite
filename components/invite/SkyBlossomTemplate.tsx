@@ -97,6 +97,11 @@ export function SkyBlossomTemplate({
   const when = fmt(data.eventDate);
   const s = data.sections;
   const fs = (k: string) => data.fieldStyles?.[k];
+  // Which partner's name/details lead. Default (false) = groom first.
+  const first = data.brideFirst ? data.bride : data.groom;
+  const second = data.brideFirst ? data.groom : data.bride;
+  const firstKey = data.brideFirst ? "bride.name" : "groom.name";
+  const secondKey = data.brideFirst ? "groom.name" : "bride.name";
 
   const heroBg = data.backgrounds?.hero || HERO_DEFAULT;
   const baseBg = data.backgrounds?.body || BASE_DEFAULT;
@@ -171,11 +176,11 @@ export function SkyBlossomTemplate({
               {t.married}
             </p>
             <h1 className="font-script text-6xl leading-none sm:text-7xl">
-              <StyledText s={fs("groom.name")}>{data.groom.name}</StyledText>
+              <StyledText s={fs(firstKey)}>{first.name}</StyledText>
             </h1>
             <p className="my-1 font-script text-4xl text-white/90">&amp;</p>
             <h1 className="font-script text-6xl leading-none sm:text-7xl">
-              <StyledText s={fs("bride.name")}>{data.bride.name}</StyledText>
+              <StyledText s={fs(secondKey)}>{second.name}</StyledText>
             </h1>
           </div>
 
@@ -201,11 +206,11 @@ export function SkyBlossomTemplate({
               {t.married}
             </p>
             <h1 className="mt-2 font-script text-6xl text-[#3f5b78]">
-              <StyledText s={fs("groom.name")}>{data.groom.name}</StyledText>
+              <StyledText s={fs(firstKey)}>{first.name}</StyledText>
             </h1>
             <p className="font-script text-3xl text-[#7fa0c4]">&amp;</p>
             <h1 className="font-script text-6xl text-[#3f5b78]">
-              <StyledText s={fs("bride.name")}>{data.bride.name}</StyledText>
+              <StyledText s={fs(secondKey)}>{second.name}</StyledText>
             </h1>
             <span className="mt-6 flex items-center gap-2 rounded-full bg-[#3f5b78] px-7 py-3 text-sm font-medium text-white shadow-lg motion-safe:animate-pulse">
               <span>▶</span>
@@ -241,14 +246,14 @@ export function SkyBlossomTemplate({
               </div>
             )}
             <h1 className="w-full font-script text-4xl leading-tight text-[#3f5b78] [overflow-wrap:anywhere] sm:text-5xl">
-              <StyledText s={fs("groom.name")}>{data.groom.name}</StyledText>
+              <StyledText s={fs(firstKey)}>{first.name}</StyledText>
             </h1>
-            <PersonMeta person={data.groom} />
+            <PersonMeta person={first} />
             <p className="my-2 font-script text-4xl text-[#7fa0c4]">&amp;</p>
             <h1 className="w-full font-script text-4xl leading-tight text-[#3f5b78] [overflow-wrap:anywhere] sm:text-5xl">
-              <StyledText s={fs("bride.name")}>{data.bride.name}</StyledText>
+              <StyledText s={fs(secondKey)}>{second.name}</StyledText>
             </h1>
-            <PersonMeta person={data.bride} />
+            <PersonMeta person={second} />
           </div>
         </SkyBlossomFrame>
         <div className="animate-bob absolute bottom-6 flex flex-col items-center">
@@ -422,7 +427,7 @@ export function SkyBlossomTemplate({
             </StyledText>
           </p>
           <p className="mt-2 font-script text-5xl text-[#3f5b78]">
-            <StyledText s={fs("groom.name")}>{data.groom.name}</StyledText> &amp; <StyledText s={fs("bride.name")}>{data.bride.name}</StyledText>
+            <StyledText s={fs(firstKey)}>{first.name}</StyledText> &amp; <StyledText s={fs(secondKey)}>{second.name}</StyledText>
           </p>
           {data.footerNote && (
             <p className="mt-3 font-display text-base italic text-[#3f5b78]/80">

@@ -626,7 +626,9 @@ function EditForm({
       </Group>
 
       <Group title="Couple">
-        {data.template === "punjabi-traditional" && (
+        {["punjabi-traditional", "punjabi-virasat", "royal-heritage", "sky-blossom"].includes(
+          data.template,
+        ) && (
           <Field label="Who comes first on the invite?">
             <div className="flex flex-wrap gap-4">
               <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
