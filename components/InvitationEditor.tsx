@@ -1196,6 +1196,24 @@ function EditForm({
           />
           Hide the date line (07 • 02 • 2027)
         </label>
+        <label className="flex items-center gap-2 text-sm font-medium text-emerald">
+          <input
+            type="checkbox"
+            checked={!!data.footerHideNames}
+            onChange={(e) => set("footerHideNames", e.target.checked)}
+            className="h-4 w-4 accent-gold"
+          />
+          Hide the bride &amp; groom names in the closing
+        </label>
+        <label className="flex items-center gap-2 text-sm font-medium text-emerald">
+          <input
+            type="checkbox"
+            checked={!!data.footerPlain}
+            onChange={(e) => set("footerPlain", e.target.checked)}
+            className="h-4 w-4 accent-gold"
+          />
+          Hide the closing backdrop (use a plain background)
+        </label>
         <Field label="Credit line (shown at the very bottom)">
           <Input
             value={data.creditText ?? ""}

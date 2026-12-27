@@ -632,9 +632,10 @@ export function RoyalHeritageTemplate({
           (a custom uploaded footer background still wins). The section is made
           tall so the full illustration — stars above, domes below — is shown. */}
       {(() => {
-        const footerImg =
-          bg.footer ||
-          (data.template === "punjabi-traditional" ? TRADITIONAL_FOOTER : "");
+        const footerImg = data.footerPlain
+          ? ""
+          : bg.footer ||
+            (data.template === "punjabi-traditional" ? TRADITIONAL_FOOTER : "");
         return (
           <footer
             className={`relative flex min-h-[90vh] flex-col justify-between overflow-hidden border-t border-heritage-gold/20 px-6 pb-10 pt-20 text-center text-cream ${footerImg ? "" : "bg-sage"}`}
@@ -679,13 +680,17 @@ export function RoyalHeritageTemplate({
                   </StyledText>
                 </p>
               )}
-              <p className="mt-8 font-script text-6xl leading-tight text-cream">
-                <StyledText s={fs(firstKey)}>{first.name}</StyledText>
-              </p>
-              <p className="my-1 font-script text-3xl text-heritage-gold">&amp;</p>
-              <p className="font-script text-6xl leading-tight text-cream">
-                <StyledText s={fs(secondKey)}>{second.name}</StyledText>
-              </p>
+              {!data.footerHideNames && (
+                <>
+                  <p className="mt-8 font-script text-6xl leading-tight text-cream">
+                    <StyledText s={fs(firstKey)}>{first.name}</StyledText>
+                  </p>
+                  <p className="my-1 font-script text-3xl text-heritage-gold">&amp;</p>
+                  <p className="font-script text-6xl leading-tight text-cream">
+                    <StyledText s={fs(secondKey)}>{second.name}</StyledText>
+                  </p>
+                </>
+              )}
               {!data.footerHideDate && dottedDate(data.eventDate) && (
                 <p className="mt-6 text-xl tracking-[0.35em] text-heritage-gold">
                   {dottedDate(data.eventDate)}

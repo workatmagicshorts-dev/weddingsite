@@ -115,6 +115,11 @@ export interface InvitationData {
   footerSecondary?: string;
   /** Hide the auto-formatted "DD • MM • YYYY" date line in the footer. */
   footerHideDate?: boolean;
+  /** Hide the bride & groom names in the closing/footer section. */
+  footerHideNames?: boolean;
+  /** Force a plain closing background — drop the footer backdrop image
+   *  (uploaded or the default night-palace scene). */
+  footerPlain?: boolean;
   /** Custom RSVP section heading + intro message (fall back to defaults). */
   rsvpHeading?: string;
   rsvpIntro?: string;
