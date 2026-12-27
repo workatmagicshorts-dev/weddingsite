@@ -421,17 +421,34 @@ export function SkyBlossomTemplate({
       <footer className="px-6 py-16 text-center">
         <div className="mx-auto max-w-md rounded-3xl bg-white/70 px-8 py-10 backdrop-blur-sm">
           <p className="text-2xl text-[#7fa0c4]">❀</p>
+          {(data.footerEyebrow || "").trim() && (
+            <p className="mt-2 text-xs uppercase tracking-[0.3em] text-[#6f87a5]">
+              <StyledText s={fs("footerEyebrow")}>{data.footerEyebrow}</StyledText>
+            </p>
+          )}
+          {(data.footerHeading || "").trim() && (
+            <h2 className="mt-1 font-display text-2xl font-semibold uppercase tracking-wide text-[#3f5b78]">
+              <StyledText s={fs("footerHeading")}>{data.footerHeading}</StyledText>
+            </h2>
+          )}
           <p className="mt-2 font-display text-xl text-[#3f5b78]">
             <StyledText s={fs("closingMessage")}>
               {data.closingMessage || t.celebrate}
             </StyledText>
           </p>
-          <p className="mt-2 font-script text-5xl text-[#3f5b78]">
-            <StyledText s={fs(firstKey)}>{first.name}</StyledText> &amp; <StyledText s={fs(secondKey)}>{second.name}</StyledText>
-          </p>
+          {(data.footerSecondary || "").trim() && (
+            <p className="mt-2 font-display text-lg italic text-[#7fa0c4]">
+              <StyledText s={fs("footerSecondary")}>{data.footerSecondary}</StyledText>
+            </p>
+          )}
+          {!data.footerHideNames && (
+            <p className="mt-2 font-script text-5xl text-[#3f5b78]">
+              <StyledText s={fs(firstKey)}>{first.name}</StyledText> &amp; <StyledText s={fs(secondKey)}>{second.name}</StyledText>
+            </p>
+          )}
           {data.footerNote && (
             <p className="mt-3 font-display text-base italic text-[#3f5b78]/80">
-              {data.footerNote}
+              <StyledText s={fs("footerNote")}>{data.footerNote}</StyledText>
             </p>
           )}
           {!data.hideBranding && (
