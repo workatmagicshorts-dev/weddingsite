@@ -138,6 +138,11 @@ export interface InvitationData {
   coverSubtext?: string;
   /** Optional background image for the opening cover (upload or URL). */
   coverImage?: string;
+  /** Optional couple logo/monogram shown inside the cover cartouche, above the
+   *  "Wedding Invitation" text. Hidden when blank. */
+  coverLogo?: string;
+  /** Width of coverLogo in px (default 96). */
+  coverLogoSize?: number;
   /** Fundo Template only: short italic tagline under the couple names on the
    *  hero (e.g. "Two people. A little plot twist. And one very big celebration."). */
   fundoTagline?: string;

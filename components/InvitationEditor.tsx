@@ -442,6 +442,29 @@ function EditForm({
           value={data.coverImage ?? ""}
           onChange={(v) => set("coverImage", v)}
         />
+        {["punjabi-virasat", "royal-heritage"].includes(data.template) && (
+          <>
+            <UploadField
+              kind="image"
+              label="Couple logo inside the cover (optional — shown above the 'Wedding Invitation' text)"
+              value={data.coverLogo ?? ""}
+              onChange={(v) => set("coverLogo", v)}
+            />
+            {data.coverLogo && (
+              <Field label={`Logo size — ${data.coverLogoSize || 96}px`}>
+                <input
+                  type="range"
+                  min={48}
+                  max={220}
+                  step={4}
+                  value={data.coverLogoSize || 96}
+                  onChange={(e) => set("coverLogoSize", Number(e.target.value))}
+                  className="w-full accent-gold"
+                />
+              </Field>
+            )}
+          </>
+        )}
       </Group>
 
       {data.template === "fundo" && (

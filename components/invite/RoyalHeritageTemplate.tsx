@@ -251,7 +251,19 @@ export function RoyalHeritageTemplate({
           >
             <Pearls className="absolute -top-3" />
             <Pearls className="absolute -bottom-3" />
-            <LeafSpray className="mb-4 h-10 text-heritage-gold" />
+            {data.coverLogo ? (
+              <img
+                src={data.coverLogo}
+                alt=""
+                className="mb-3 object-contain"
+                style={{
+                  width: `${data.coverLogoSize || 96}px`,
+                  maxWidth: "75%",
+                }}
+              />
+            ) : (
+              <LeafSpray className="mb-4 h-10 text-heritage-gold" />
+            )}
             <Divider />
             <p className="my-3 font-display text-2xl uppercase tracking-[0.35em] text-forest">
               <StyledText s={fs("coverText")}>{data.coverText || t.tap}</StyledText>
