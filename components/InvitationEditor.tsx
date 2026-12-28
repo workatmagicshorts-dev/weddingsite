@@ -649,7 +649,7 @@ function EditForm({
       </Group>
 
       <Group title="Couple">
-        {["punjabi-traditional", "punjabi-virasat", "royal-heritage", "sky-blossom"].includes(
+        {["punjabi-traditional", "punjabi-virasat", "royal-heritage", "sky-blossom", "shiv-parvati"].includes(
           data.template,
         ) && (
           <Field label="Who comes first on the invite?">
@@ -870,7 +870,7 @@ function EditForm({
         />
         <UploadField
           kind="video"
-          label="Intro reveal video (plays on open — shown on Sky Blossom & Punjabi Traditional)"
+          label="Intro reveal video (plays on open — shown on Sky Blossom, Punjabi Traditional & Shiv Parwati)"
           value={data.introVideo ?? ""}
           onChange={(v) => set("introVideo", v)}
         />
@@ -1106,7 +1106,7 @@ function EditForm({
             onChange={(sv) => setFieldStyle(setData, "rsvpIntro", sv)}
           />
         </Field>
-        {data.template === "punjabi-traditional" && (
+        {["punjabi-traditional", "shiv-parvati"].includes(data.template) && (
           <label className="flex items-center gap-2 text-sm font-medium text-emerald">
             <input
               type="checkbox"
@@ -1120,7 +1120,7 @@ function EditForm({
         <p className="text-xs text-foreground/50">
           Shown above the RSVP form. Turn the whole RSVP section on/off in the{" "}
           <strong>Sections</strong> group below.
-          {data.template === "punjabi-traditional" && (
+          {["punjabi-traditional", "shiv-parvati"].includes(data.template) && (
             <>
               {" "}
               Tick the box above to hide only the yes/no form and show just your

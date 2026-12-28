@@ -2,6 +2,13 @@ import type { InvitationData } from "./types";
 
 export const TEMPLATES = [
   {
+    id: "shiv-parvati",
+    name: "Shiv Parwati",
+    tagline: "Painted Shiva–Parvathi Hindu wedding on aged parchment",
+    description:
+      "A painted Kerala Hindu wedding suite themed on Shiva & Parvathi: a joined-hands cover, a Ganesha family invitation, a 'Divine Union' blessing, the couple, a save-the-date with countdown, three event cards with directions, RSVP and a thank-you — all on antique parchment with maroon & gold.",
+  },
+  {
     id: "fundo",
     name: "Fundo Template",
     tagline: "Playful modern — navy, cream & maroon with a guest-list quiz",

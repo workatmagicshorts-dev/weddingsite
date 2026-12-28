@@ -9,7 +9,7 @@ import { useRef, useState } from "react";
  * chevron buttons, dot indicators and a "swipe to see more" caption. Swipeable
  * on touch. Fed by `data.slideshow`.
  */
-type Variant = "heritage" | "sky";
+type Variant = "heritage" | "sky" | "shiv";
 
 const VARIANTS: Record<
   Variant,
@@ -29,6 +29,13 @@ const VARIANTS: Record<
     chevron: "border-[#9bb4cf]/60 bg-white/90 text-[#3f5b78]",
     dot: "bg-[#7fa0c4]",
   },
+  shiv: {
+    eyebrow: "text-[#5e4428]",
+    title: "text-[#7a1f2b]",
+    card: "border-[#a9772c]/50 bg-[#f6ecd6] shadow-[0_14px_40px_rgba(122,31,43,0.18)]",
+    chevron: "border-[#a9772c]/50 bg-[#f6ecd6]/90 text-[#7a1f2b]",
+    dot: "bg-[#a9772c]",
+  },
 };
 
 export function FavouritesCarousel({
@@ -37,12 +44,16 @@ export function FavouritesCarousel({
   title = "A Few Favourites",
   caption = "Swipe to see more",
   variant = "heritage",
+  bare = false,
 }: {
   images: string[];
   eyebrow?: string;
   title?: string;
   caption?: string;
   variant?: Variant;
+  /** Drop the heading/caption and the section padding so the coverflow can be
+   *  dropped into an existing painted frame (e.g. Shiv Parwati's couple page). */
+  bare?: boolean;
 }) {
   const [active, setActive] = useState(0);
   const touchX = useRef<number | null>(null);
@@ -54,18 +65,20 @@ export function FavouritesCarousel({
   const go = (d: number) => setActive((p) => clamp(p + d));
 
   return (
-    <section className="px-6 py-16">
+    <section className={bare ? "" : "px-6 py-16"}>
       {/* Heading */}
-      <div className="mb-10 text-center">
-        <p className={`mb-2 text-xs uppercase tracking-[0.35em] ${v.eyebrow}`}>
-          {eyebrow}
-        </p>
-        <h2
-          className={`font-display text-4xl font-semibold uppercase tracking-wide ${v.title}`}
-        >
-          {title}
-        </h2>
-      </div>
+      {!bare && (
+        <div className="mb-10 text-center">
+          <p className={`mb-2 text-xs uppercase tracking-[0.35em] ${v.eyebrow}`}>
+            {eyebrow}
+          </p>
+          <h2
+            className={`font-display text-4xl font-semibold uppercase tracking-wide ${v.title}`}
+          >
+            {title}
+          </h2>
+        </div>
+      )}
 
       {/* Stage */}
       <div
@@ -141,9 +154,11 @@ export function FavouritesCarousel({
         </div>
       )}
 
-      <p className={`mt-6 text-center text-xs uppercase tracking-[0.35em] ${v.eyebrow}`}>
-        {caption}
-      </p>
+      {!bare && (
+        <p className={`mt-6 text-center text-xs uppercase tracking-[0.35em] ${v.eyebrow}`}>
+          {caption}
+        </p>
+      )}
     </section>
   );
 }
