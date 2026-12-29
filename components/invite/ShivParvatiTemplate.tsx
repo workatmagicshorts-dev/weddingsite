@@ -81,15 +81,23 @@ function At({
   top,
   children,
   px = "12%",
+  dx,
 }: {
   top: string;
   children: React.ReactNode;
   px?: string;
+  /** Horizontal nudge (e.g. "1%") to align with off-centre baked art. */
+  dx?: string;
 }) {
   return (
     <div
       className="absolute left-0 right-0 flex flex-col items-center text-center"
-      style={{ top, paddingLeft: px, paddingRight: px }}
+      style={{
+        top,
+        paddingLeft: px,
+        paddingRight: px,
+        transform: dx ? `translateX(${dx})` : undefined,
+      }}
     >
       {children}
     </div>
@@ -144,7 +152,15 @@ export function ShivParvatiTemplate({
   }
 
   const events = (data.mainEvents || []).slice(0, 6);
-  const eventIcons = ["thali", "wedding", "reception", "wedding", "reception", "thali"];
+  // Pick the icon by the function name. Asset art: "wedding" = turmeric/henna
+  // plate (Haldi/Mehendi), "reception" = lantern + gift (Sangeet/Reception),
+  // "thali" = ceremonial books (Wedding/ceremony, and the fallback).
+  const iconFor = (title?: string) => {
+    const t = (title || "").toLowerCase();
+    if (/haldi|hald|mehendi|mehndi|mehandi|mahendi|henna/.test(t)) return "wedding";
+    if (/sangeet|sangeeth|cocktail|reception|party/.test(t)) return "reception";
+    return "thali";
+  };
 
   return (
     <div className="relative w-full" style={{ backgroundColor: "#f3e7cf" }}>
@@ -178,12 +194,12 @@ export function ShivParvatiTemplate({
 
       {/* "The Wedding Of" — painted hands with the couple's names overlaid. */}
       <Portrait src={`${A}/cover-v3.webp`}>
-        <At top="29%" px="18%">
+        <At top="29%" px="18%" dx="1%">
           <p className={`text-6xl leading-tight ${SCRIPT}`} style={{ color: MAROON }}>
             <StyledText s={fs(firstKey)}>{first.name}</StyledText>
           </p>
         </At>
-        <At top="43%" px="18%">
+        <At top="43%" px="18%" dx="1%">
           <p className={`text-6xl leading-tight ${SCRIPT}`} style={{ color: MAROON }}>
             <StyledText s={fs(secondKey)}>{second.name}</StyledText>
           </p>
@@ -314,7 +330,7 @@ export function ShivParvatiTemplate({
                 <div className="flex w-20 shrink-0 flex-col items-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={`${A}/event-icon-${eventIcons[i] || "thali"}.webp`}
+                    src={`${A}/event-icon-${iconFor(ev.title)}.webp`}
                     alt=""
                     className="w-20"
                     loading="lazy"
@@ -497,14 +513,14 @@ export function ShivParvatiTemplate({
           />
           {/* Couple names, set into the gaps above and below the baked "&". */}
           <span
-            className={`absolute left-1/2 top-[31%] w-[80%] -translate-x-1/2 text-center text-5xl leading-none ${SCRIPT}`}
-            style={{ color: MAROON }}
+            className={`absolute left-1/2 top-[31%] w-[80%] text-center text-5xl leading-none ${SCRIPT}`}
+            style={{ color: MAROON, transform: "translateX(calc(-50% + 1.25%))" }}
           >
             <StyledText s={fs(firstKey)}>{first.name}</StyledText>
           </span>
           <span
-            className={`absolute left-1/2 top-[46.5%] w-[80%] -translate-x-1/2 text-center text-5xl leading-none ${SCRIPT}`}
-            style={{ color: MAROON }}
+            className={`absolute left-1/2 top-[46.5%] w-[80%] text-center text-5xl leading-none ${SCRIPT}`}
+            style={{ color: MAROON, transform: "translateX(calc(-50% + 1.25%))" }}
           >
             <StyledText s={fs(secondKey)}>{second.name}</StyledText>
           </span>
