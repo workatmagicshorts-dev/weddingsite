@@ -298,7 +298,14 @@ export function ShivParvatiTemplate({
       <section className="relative w-full">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`${A}/events-head-v4.webp`} alt="" className="block w-full" loading="lazy" />
-        <div style={{ backgroundColor: "#f3e7cf" }} className="px-[7%] pb-6 pt-2">
+        <div
+          className="px-[7%] pb-6 pt-2"
+          style={{
+            backgroundImage: `url(${A}/paper.webp)`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        >
           {events.map((ev, i) => {
             const last = i === events.length - 1;
             const venue = ev.venue || data.venue?.name;
@@ -490,6 +497,19 @@ export function ShivParvatiTemplate({
             alt=""
             className="h-full w-full object-cover"
           />
+          {/* Couple names, set into the gaps above and below the baked "&". */}
+          <span
+            className={`absolute left-1/2 top-[31%] w-[80%] -translate-x-1/2 text-center text-5xl leading-none ${SCRIPT}`}
+            style={{ color: MAROON }}
+          >
+            <StyledText s={fs(firstKey)}>{first.name}</StyledText>
+          </span>
+          <span
+            className={`absolute left-1/2 top-[46.5%] w-[80%] -translate-x-1/2 text-center text-5xl leading-none ${SCRIPT}`}
+            style={{ color: MAROON }}
+          >
+            <StyledText s={fs(secondKey)}>{second.name}</StyledText>
+          </span>
           <span
             className={`absolute bottom-[8%] left-1/2 -translate-x-1/2 rounded-full px-8 py-2.5 text-xs font-semibold uppercase tracking-[0.3em] text-[#f3e7cf] shadow-lg ${SERIF}`}
             style={{ backgroundColor: MAROON }}

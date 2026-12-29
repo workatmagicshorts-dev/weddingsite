@@ -610,6 +610,20 @@ function EditForm({
       icon: "💍",
       content: (
     <>
+      {data.template === "punjabi-virasat" && (
+        <Group title="Front page image (optional)">
+          <UploadField
+            kind="image"
+            label="Full-width image to replace the couple & front page"
+            value={data.preCoupleImage ?? ""}
+            onChange={(v) => set("preCoupleImage", v)}
+          />
+          <p className="text-xs text-foreground/50">
+            When set, this full-width image is shown instead of the framed
+            couple &amp; front page. Leave blank to show the couple page.
+          </p>
+        </Group>
+      )}
       {data.template === "punjabi-traditional" && (
         <Group title="Image before the couple page (optional)">
           <UploadField

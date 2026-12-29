@@ -322,6 +322,20 @@ export function RoyalHeritageTemplate({
         </section>
       )}
 
+      {/* ---------- Full-width front-page image (Virasat) — replaces the hero ---------- */}
+      {data.template === "punjabi-virasat" && (data.preCoupleImage || "").trim() && (
+        <section className="w-full">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={data.preCoupleImage}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="block w-full object-cover"
+          />
+        </section>
+      )}
+
       {/* ---------- Pre-couple image (Traditional only, optional) ---------- */}
       {data.template === "punjabi-traditional" && data.preCoupleImage && (
         <section className="px-5 py-12">
@@ -343,7 +357,9 @@ export function RoyalHeritageTemplate({
         </section>
       )}
 
-      {/* ---------- Hero (framed invitation card) ---------- */}
+      {/* ---------- Hero (framed invitation card) — hidden on Virasat when a
+           full-width front-page image is provided ---------- */}
+      {!(data.template === "punjabi-virasat" && (data.preCoupleImage || "").trim()) && (
       <section
         className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-10 text-center"
         style={sectionImgStyle(bg.hero, "rgba(241,234,217,0.35)")}
@@ -464,6 +480,7 @@ export function RoyalHeritageTemplate({
           </div>
         </HeritageFrame>
       </section>
+      )}
 
       {/* ---------- Welcome ---------- */}
       <Section>
