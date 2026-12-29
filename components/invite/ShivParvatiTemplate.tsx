@@ -196,14 +196,18 @@ export function ShivParvatiTemplate({
         </section>
       )}
 
-      {/* "The Wedding Of" — painted hands with the couple's names overlaid. */}
+      {/* "The Wedding Of" — painted hands with the couple's names overlaid.
+          Names + "&" are one centred stack (the baked "&" and the lower
+          divider were removed from cover-v3.webp), so the ampersand always
+          sits cleanly between the names. */}
       <Portrait src={`${A}/cover-v3.webp`}>
-        <At top="29%" px="18%" dx="1%">
+        <At top="30%" px="16%" dx="1%">
           <p className={`text-6xl leading-tight ${SCRIPT}`} style={{ color: MAROON }}>
             <StyledText s={fs(firstKey)}>{first.name}</StyledText>
           </p>
-        </At>
-        <At top="43%" px="18%" dx="1%">
+          <p className={`my-1 text-4xl leading-none ${SCRIPT}`} style={{ color: GOLD }}>
+            &amp;
+          </p>
           <p className={`text-6xl leading-tight ${SCRIPT}`} style={{ color: MAROON }}>
             <StyledText s={fs(secondKey)}>{second.name}</StyledText>
           </p>
@@ -515,12 +519,19 @@ export function ShivParvatiTemplate({
             alt=""
             className="h-full w-full object-cover"
           />
-          {/* Couple names, set into the gaps above and below the baked "&". */}
+          {/* Couple names with a live "&" between them (the baked "&" was
+              removed from cover-v3.webp). */}
           <span
             className={`absolute left-1/2 top-[31%] w-[80%] text-center text-5xl leading-none ${SCRIPT}`}
             style={{ color: MAROON, transform: "translateX(calc(-50% + 1.25%))" }}
           >
             <StyledText s={fs(firstKey)}>{first.name}</StyledText>
+          </span>
+          <span
+            className={`absolute left-1/2 top-[40%] w-[80%] text-center text-3xl leading-none ${SCRIPT}`}
+            style={{ color: GOLD, transform: "translateX(calc(-50% + 1.25%))" }}
+          >
+            &amp;
           </span>
           <span
             className={`absolute left-1/2 top-[46.5%] w-[80%] text-center text-5xl leading-none ${SCRIPT}`}
