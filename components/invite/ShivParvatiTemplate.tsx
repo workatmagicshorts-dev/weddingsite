@@ -260,7 +260,7 @@ export function ShivParvatiTemplate({
               Save the Date
             </p>
           </At>
-          <At top="35%">
+          <At top="33%">
             <p className={`text-6xl font-semibold ${SERIF}`} style={{ color: MAROON }}>
               {when.day}
             </p>
