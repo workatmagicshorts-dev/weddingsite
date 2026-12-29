@@ -214,9 +214,7 @@ export function ShivParvatiTemplate({
           <p className={`text-5xl leading-tight ${SCRIPT}`} style={{ color: MAROON }}>
             <StyledText s={fs(secondKey)}>{second.name}</StyledText>
           </p>
-        </At>
-        <At top="66%" px="15%">
-          <p className={`text-[0.95rem] font-semibold ${SERIF}`} style={{ color: MAROON }}>
+          <p className={`mt-12 text-[0.95rem] font-semibold ${SERIF}`} style={{ color: MAROON }}>
             {withLineBreaks(second.parents)}
           </p>
         </At>
