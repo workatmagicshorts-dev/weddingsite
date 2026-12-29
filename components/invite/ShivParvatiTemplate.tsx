@@ -152,13 +152,17 @@ export function ShivParvatiTemplate({
   }
 
   const events = (data.mainEvents || []).slice(0, 6);
-  // Pick the icon by the function name. Asset art: "wedding" = turmeric/henna
-  // plate (Haldi/Mehendi), "reception" = lantern + gift (Sangeet/Reception),
-  // "thali" = ceremonial books (Wedding/ceremony, and the fallback).
+  // Pick the icon by the function name. Asset art: "mehendi" = henna hand,
+  // "haldi" = brass bowl with marigolds, "sangeet" = festive lantern + gift,
+  // "couple" = the couple's joined hands (wedding/union), "reception" =
+  // standing brass lamp, "thali" = ceremonial books (fallback).
   const iconFor = (title?: string) => {
     const t = (title || "").toLowerCase();
-    if (/haldi|hald|mehendi|mehndi|mehandi|mahendi|henna/.test(t)) return "wedding";
-    if (/sangeet|sangeeth|cocktail|reception|party/.test(t)) return "reception";
+    if (/mehendi|mehndi|mehandi|mahendi|henna/.test(t)) return "mehendi";
+    if (/haldi|hald|pithi|ubtan/.test(t)) return "haldi";
+    if (/sangeet|sangeeth|cocktail|dance|music/.test(t)) return "sangeet";
+    if (/reception|party|dinner/.test(t)) return "reception";
+    if (/wedding|ceremony|vivah|phere|pheras|shaadi|shadi|marriage|varmala|jaimala|nikah|baraat/.test(t)) return "couple";
     return "thali";
   };
 
