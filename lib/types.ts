@@ -156,8 +156,8 @@ export interface InvitationData {
   /** Fundo Template only: the editable intro gate + guest-list quiz. */
   fundoQuiz?: FundoQuiz;
   /** Which sacred symbol to show at the top of the hero: the Sikh Ik Onkar (ੴ,
-   *  default) or a Ganesh symbol. */
-  heroSymbol?: "onkar" | "ganesh";
+   *  default), a Ganesh symbol, or "none" to hide the symbol entirely. */
+  heroSymbol?: "onkar" | "ganesh" | "none";
   /** Ganesh option: uploaded Ganesha icon image. When blank, falls back to ॐ. */
   ganeshImage?: string;
   /** Size (in rem) of the Ganesha icon image on the hero. Default 5. */

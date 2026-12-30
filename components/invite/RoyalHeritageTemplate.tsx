@@ -377,8 +377,8 @@ export function RoyalHeritageTemplate({
             className="reveal-seq flex flex-col items-center px-[15%] pb-[27%] pt-[28%] text-center text-forest"
             style={{ "--hs": data.heroSpacing ?? 1 } as React.CSSProperties}
           >
-            {/* Sacred symbol: Ik Onkar (default) or Ganesh */}
-            {data.heroSymbol === "ganesh" ? (
+            {/* Sacred symbol: Ik Onkar (default), Ganesh, or none (hidden) */}
+            {data.heroSymbol === "none" ? null : data.heroSymbol === "ganesh" ? (
               data.ganeshImage ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img

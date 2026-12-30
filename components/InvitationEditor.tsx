@@ -714,7 +714,12 @@ function EditForm({
               <input
                 type="checkbox"
                 checked={(data.heroSymbol ?? "onkar") === "onkar"}
-                onChange={() => set("heroSymbol", "onkar")}
+                onChange={() =>
+                  set(
+                    "heroSymbol",
+                    (data.heroSymbol ?? "onkar") === "onkar" ? "none" : "onkar"
+                  )
+                }
               />
               <span className="text-xl" lang="pa">ੴ</span> Ik Onkar
             </label>
@@ -722,7 +727,12 @@ function EditForm({
               <input
                 type="checkbox"
                 checked={data.heroSymbol === "ganesh"}
-                onChange={() => set("heroSymbol", "ganesh")}
+                onChange={() =>
+                  set(
+                    "heroSymbol",
+                    data.heroSymbol === "ganesh" ? "none" : "ganesh"
+                  )
+                }
               />
               <span className="text-xl" lang="hi">ॐ</span> Ganesh
             </label>
