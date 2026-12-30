@@ -291,7 +291,7 @@ export function ShivParvatiTemplate({
             <p className={`mt-1 text-sm tracking-[0.3em] ${SERIF}`} style={{ color: BROWN }}>
               {when.month} {when.year}
             </p>
-            <p className={`text-xs ${SERIF}`} style={{ color: BROWN }}>
+            <p className={`mt-2 text-xs ${SERIF}`} style={{ color: BROWN }}>
               {when.line}
             </p>
           </At>
@@ -387,8 +387,6 @@ export function ShivParvatiTemplate({
             );
           })}
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${A}/events-foot-v4.webp`} alt="" className="block w-full" loading="lazy" />
       </section>
 
       {/* Dress code + logistics on plain parchment */}
