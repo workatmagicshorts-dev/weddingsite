@@ -389,6 +389,33 @@ export function ShivParvatiTemplate({
         </div>
       </section>
 
+      {/* Venue — name, address and a Google Maps link, before the RSVP section. */}
+      {s.venue !== false && (data.venue?.name || data.venue?.address) && (
+        <ParchmentPanel title="Venue">
+          {data.venue?.name && (
+            <p className={`text-3xl ${SCRIPT}`} style={{ color: MAROON }}>
+              {withLineBreaks(data.venue.name)}
+            </p>
+          )}
+          {data.venue?.address && (
+            <p className={`mt-2 text-sm leading-relaxed ${SERIF}`} style={{ color: BROWN }}>
+              {withLineBreaks(data.venue.address)}
+            </p>
+          )}
+          {(data.venue?.mapsUrl || "").trim() && (
+            <a
+              href={data.venue.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`mt-4 inline-flex items-center gap-1 rounded-full border border-[#a9772c]/60 px-4 py-1.5 text-[0.72rem] font-semibold ${SERIF}`}
+              style={{ color: MAROON }}
+            >
+              <PinIcon cls="h-3 w-3" /> View on Google Maps ›
+            </a>
+          )}
+        </ParchmentPanel>
+      )}
+
       {/* Dress code + logistics on plain parchment */}
       {s.dressCode && (data.dressCode?.women || data.dressCode?.men) && (
         <ParchmentPanel title="Dress Code">
