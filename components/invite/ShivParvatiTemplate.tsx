@@ -276,44 +276,67 @@ export function ShivParvatiTemplate({
         </Portrait>
       )}
 
-      {/* Save the date + countdown */}
+      {/* Save the date + countdown. container-type lets the overlay text scale
+          with the image width (cqi units), so the date block holds the same
+          position relative to the baked art on narrow phones as on wider
+          screens. clamp() caps each size at its original px, so ≥~540px is
+          unchanged. */}
       {s.countdown && (
-        <Portrait src={`${A}/date-v9.webp`}>
-          <At top="27%">
-            <p className={label} style={{ color: MAROON }}>
-              Save the Date
-            </p>
-          </At>
-          <At top="33%">
-            <p className={`text-6xl font-semibold ${SERIF}`} style={{ color: MAROON }}>
-              {when.day}
-            </p>
-            <p className={`mt-1 text-sm tracking-[0.3em] ${SERIF}`} style={{ color: BROWN }}>
-              {when.month} {when.year}
-            </p>
-            <p className={`mt-2 text-xs ${SERIF}`} style={{ color: BROWN }}>
-              {when.line}
-            </p>
-          </At>
-          {/* Countdown numbers sit in the empty upper half of the baked-in
-              boxes (boxes span ~53–61%; labels are baked at the bottom ~61%). */}
-          <div
-            className="absolute inset-x-0 flex justify-center"
-            style={{ top: "54.5%", paddingLeft: "12%", paddingRight: "12%" }}
-          >
-            <div className="flex w-full justify-between">
-              {[cd.d, cd.h, cd.m, cd.s].map((n, i) => (
-                <span
-                  key={i}
-                  className={`w-1/4 text-center text-2xl font-semibold ${SERIF}`}
-                  style={{ color: MAROON }}
-                >
-                  {String(n).padStart(2, "0")}
-                </span>
-              ))}
+        <div style={{ containerType: "inline-size" }}>
+          <Portrait src={`${A}/date-v9.webp`}>
+            <At top="27%">
+              <p className={label} style={{ color: MAROON }}>
+                Save the Date
+              </p>
+            </At>
+            <At top="33%">
+              <p
+                className={`font-semibold leading-none ${SERIF}`}
+                style={{ color: MAROON, fontSize: "clamp(2.25rem, 11cqi, 3.75rem)" }}
+              >
+                {when.day}
+              </p>
+              <p
+                className={`tracking-[0.3em] ${SERIF}`}
+                style={{
+                  color: BROWN,
+                  marginTop: "clamp(2px, 0.7cqi, 4px)",
+                  fontSize: "clamp(0.72rem, 2.6cqi, 0.875rem)",
+                }}
+              >
+                {when.month} {when.year}
+              </p>
+              <p
+                className={SERIF}
+                style={{
+                  color: BROWN,
+                  marginTop: "clamp(4px, 1.5cqi, 8px)",
+                  fontSize: "clamp(0.66rem, 2.2cqi, 0.75rem)",
+                }}
+              >
+                {when.line}
+              </p>
+            </At>
+            {/* Countdown numbers sit in the empty upper half of the baked-in
+                boxes (boxes span ~53–61%; labels are baked at the bottom ~61%). */}
+            <div
+              className="absolute inset-x-0 flex justify-center"
+              style={{ top: "54.5%", paddingLeft: "12%", paddingRight: "12%" }}
+            >
+              <div className="flex w-full justify-between">
+                {[cd.d, cd.h, cd.m, cd.s].map((n, i) => (
+                  <span
+                    key={i}
+                    className={`w-1/4 text-center font-semibold ${SERIF}`}
+                    style={{ color: MAROON, fontSize: "clamp(1rem, 4.4cqi, 1.5rem)" }}
+                  >
+                    {String(n).padStart(2, "0")}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-        </Portrait>
+          </Portrait>
+        </div>
       )}
 
       {/* Events — timeline: circular icon + connector line, details beside it. */}
